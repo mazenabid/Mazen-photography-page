@@ -1,6 +1,6 @@
 # Mazen Photography · Inlay
 
-Mazen’s [@mazzenph](https://www.instagram.com/mazzenph/) portfolio includes 79 photographs in eight collections. The 16 photographs in Black and white also appear in their original collections. The site uses vanilla JavaScript and Vite.
+Mazen’s [@mazzenph](https://www.instagram.com/mazzenph/) portfolio includes 80 photographs in eight collections. The 17 photographs in Black and white also appear in their original collections. The site uses vanilla JavaScript and Vite.
 
 ## Run locally
 
@@ -23,7 +23,7 @@ The opening reel unfolds into Landscapes and City life. Scroll on to see the min
 
 In **Formula 1**, diagonal strips part to reveal the car from *At the Apex*. The grandstand and wheel fill the number 55 behind it. As the car leaves the frame, the strips come together in *Trackside*. Scroll up to reverse the sequence. Select the scene to open the original photograph or choose any of the five photographs in the strip.
 
-Under **About**, select any of the three VSCO features to open it in the viewer. The VSCO icon opens the platform and the Finding Calista medal links to coverage of the Regina photography contest.
+Under **About**, select any of the three VSCO features or *Framing Regina* to open the photograph in the viewer. The VSCO icon opens the platform. The Finding Calista medal links to the archived contest page and **Second place** opens [Mazen’s original post](https://www.instagram.com/p/B9N9UbOAKYG/?img_index=1).
 
 Open **Collections** for the complete index or **All photos** for the full gallery. The index has its own `#collections` address and works in the offline copy. Choose a cover to see the collection’s grid, then select a photograph to open the viewer. Swipe or use the arrows to change photographs. Press Escape to close the viewer.
 

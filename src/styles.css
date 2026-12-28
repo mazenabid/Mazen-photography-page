@@ -372,8 +372,7 @@ h1 span { display: block; color: var(--contrast); }
 }
 .award-link { display: flex; align-items: center; min-height: 46px; font-weight: 570; gap: 11px; }
 .award-link > svg { width: 24px; height: 24px; }
-.award-row.award-link { min-height: 56px; border-bottom: 1px solid var(--line); }
-.award-count, .award-link span {
+.award-count {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -383,7 +382,7 @@ h1 span { display: block; color: var(--contrast); }
   color: var(--soft);
   font-weight: 470;
 }
-.award-link span svg { transform: rotate(-45deg); }
+.award-post svg { transform: rotate(-45deg); }
 .vsco-trio {
   display: grid;
   grid-template-columns: .77fr .745fr 1.5fr;
@@ -391,11 +390,27 @@ h1 span { display: block; color: var(--contrast); }
   aspect-ratio: 3 / 1;
   min-width: 0;
 }
-.vsco-trio > button { overflow: hidden; min-width: 0; min-height: 0; cursor: zoom-in; }
-.vsco-trio img { width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: cover; transition: transform .5s ease; }
+.calista-photo { display: grid; aspect-ratio: 2.15 / 1; }
+.calista-photo img { object-position: center 15%; }
+.recognition :is(.vsco-trio, .calista-photo) button { overflow: hidden; min-width: 0; min-height: 0; cursor: zoom-in; }
+.vsco-trio img, .calista-photo img { width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: cover; transition: transform .5s ease; }
+@media (min-width: 980px) {
+  .recognition {
+    display: grid;
+    grid-template-columns: minmax(150px, .5fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 18px 12px;
+  }
+  .recognition h3 { grid-column: 1 / -1; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+  .award-row { display: block; border: 0; margin: 0; }
+  .award-count { margin-left: 35px; min-height: 38px; }
+  .award-link { min-height: 38px; }
+}
 @media (hover: hover) {
-  .award-link:hover, .award-link:hover span, .award-count:hover { color: var(--accent); }
-  .vsco-trio button:hover img { transform: scale(1.045); }
+  .award-link:hover, .award-count:hover { color: var(--accent); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .recognition button:hover img { transform: scale(1.045); }
 }
 .contact-links { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: center; gap: 12px; }
 .contact-links .pill { min-height: 48px; font-size: 16px; white-space: nowrap; }

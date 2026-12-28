@@ -64,8 +64,8 @@ for (const button of document.querySelectorAll('.open-set')) {
     openViewer(collections[name], 0, opener, true)
   }
 }
-const features = collections['VSCO features']
-for (const [index, photo] of features.entries()) {
+
+function awardPhoto(photo, collection) {
   const button = document.createElement('button')
   button.setAttribute('aria-label', 'View ' + photo.title)
   button.setAttribute('aria-haspopup', 'dialog')
@@ -74,9 +74,12 @@ for (const [index, photo] of features.entries()) {
   img.alt = photo.alt
   img.src = previewSource(photo)
   button.append(img)
-  button.onclick = () => openViewer(features, index, button)
-  $('.recognition .vsco-trio').append(button)
+  button.onclick = () => openViewer(collection, collection.indexOf(photo), button)
+  return button
 }
+const features = collections['VSCO features']
+$('.recognition .vsco-trio').append(...features.map(photo => awardPhoto(photo, features)))
+$('.calista-photo').append(awardPhoto(findPhoto('framing-regina'), collections['Black and white']))
 
 const mountain = $('.particle-photo')
 const peak = findPhoto('alberta-clouds')

@@ -27,6 +27,7 @@ export const photos = [
   { id: 'at-the-apex', title: 'At the Apex', width: 1702, height: 2560, alt: 'A red Formula 1 car hugs the striped inside edge of a bend, glimpsed through blurred leaves' },
   { id: 'milky-way', title: 'The Milky Way', width: 2560, height: 1702, alt: 'A faint band of the Milky Way cuts through a dense field of stars' },
   { id: 'through-the-pines', title: 'Through the Pines', width: 1702, height: 2560, alt: 'A tall white waterfall plunges down a rocky mountainside behind evergreen trees' },
+  { id: 'framing-regina', title: 'Framing Regina', width: 1418, height: 828, alt: 'A statue peers through a cutout of the Saskatchewan Legislative Building against a pale sky in Regina, in black and white' },
   { id: 'moving-light', title: 'Moving Light', width: 2560, height: 1845, alt: 'A patch of sunlight brightens the forest across a rippled lake below a rocky summit' },
   { id: 'the-brass-lantern', title: 'The Brass Lantern', width: 1920, height: 2560, alt: 'An ornate brass lantern hangs beside framed Arabic calligraphy behind a shop window' },
   { id: 'lantern-light', title: 'Lantern Light', width: 2560, height: 1702, alt: 'Guests sit at round tables with lanterns beneath strings of warm lights' },
@@ -105,7 +106,7 @@ export const collections = {
     'low-moon', 'between-the-wires',
   ].map(findPhoto),
   'City life': [
-    'passing-figure', 'underwater-theatre', 'the-metro-entrance', 'two-rows-of-passengers', 'the-brass-lantern',
+    'passing-figure', 'underwater-theatre', 'the-metro-entrance', 'framing-regina', 'two-rows-of-passengers', 'the-brass-lantern',
     'down-to-the-water', 'city-in-blue', 'observation-deck', 'crimson-skyline', 'at-the-fountain', 'the-crossing', 'city-in-motion',
     'harbour-view', 'blue-drift', 'through-the-window', 'dusk-over-the-rooftops', 'alpenglow',
     'a-break-in-the-sky', 'amber-clouds', 'under-the-clock', 'the-lookout-tower', 'across-the-river',
@@ -114,7 +115,7 @@ export const collections = {
     'at-the-apex', 'grandstand', 'wheelspin', 'top-row', 'trackside',
   ].map(findPhoto),
   'Black and white': [
-    'sheer-rock', 'observation-deck', 'alberta-clouds', 'the-metro-entrance', 'on-the-steps',
+    'sheer-rock', 'framing-regina', 'observation-deck', 'alberta-clouds', 'the-metro-entrance', 'on-the-steps',
     'alberta-rooftop', 'through-the-window', 'the-foothills', 'alberta-bear', 'alberta-pines',
     'snow-line', 'the-lookout-tower', 'across-the-river', 'alberta-ridge', 'alberta-mist', 'silver-strait',
   ].map(findPhoto),
