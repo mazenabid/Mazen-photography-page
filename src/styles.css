@@ -362,10 +362,41 @@ h1 span { display: block; color: var(--contrast); }
 .bio .pill { margin-top: 27px; }
 .recognition { margin-top: clamp(28px, 4svh, 45px); }
 .recognition h3 { font-size: clamp(20px, 1.8vw, 25px); letter-spacing: -.035em; }
-.recognition dl { margin: 16px 0 0; font-size: 16px; }
-.recognition dl div { display: flex; align-items: baseline; justify-content: space-between; padding: 13px 0; border-top: 1px solid var(--line); }
-.recognition dt { font-weight: 570; }
-.recognition dd { color: var(--soft); margin: 0; }
+.award-row {
+  display: flex;
+  align-items: center;
+  min-height: 58px;
+  font-size: 16px;
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+}
+.award-link { display: flex; align-items: center; min-height: 46px; font-weight: 570; gap: 11px; }
+.award-link > svg { width: 24px; height: 24px; }
+.award-row.award-link { min-height: 56px; border-bottom: 1px solid var(--line); }
+.award-count, .award-link span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  min-height: 44px;
+  margin-left: auto;
+  color: var(--soft);
+  font-weight: 470;
+}
+.award-link span svg { transform: rotate(-45deg); }
+.vsco-trio {
+  display: grid;
+  grid-template-columns: .77fr .745fr 1.5fr;
+  gap: clamp(4px, .55vw, 8px);
+  aspect-ratio: 3 / 1;
+  min-width: 0;
+}
+.vsco-trio > button { overflow: hidden; min-width: 0; min-height: 0; cursor: zoom-in; }
+.vsco-trio img { width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: cover; transition: transform .5s ease; }
+@media (hover: hover) {
+  .award-link:hover, .award-link:hover span, .award-count:hover { color: var(--accent); }
+  .vsco-trio button:hover img { transform: scale(1.045); }
+}
 .contact-links { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: center; gap: 12px; }
 .contact-links .pill { min-height: 48px; font-size: 16px; white-space: nowrap; }
 .more-collections { display: flex; width: fit-content; margin-inline: auto; }
@@ -482,7 +513,7 @@ footer a { min-height: 44px; display: inline-flex; align-items: center; gap: 6px
   .film { height: min(67vw, 43svh, 390px); }
   .moez-head { align-items: flex-start; flex-direction: column; gap: 18px; }
   .moez-head h2 { margin-top: 5px; font-size: 43px; }
-  .about { grid-template-columns: 1fr; gap: 45px; padding: 7svh 0 11svh; }
+  .about { grid-template-columns: minmax(0,1fr); gap: 45px; padding: 7svh 0 11svh; }
   .about h2 { margin: 14px 0 20px; }
   .about h2, .contact h2 { font-size: clamp(38px, 11vw, 55px); }
   .particle-photo { width: min(100%, 470px); justify-self: center; }

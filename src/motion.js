@@ -154,6 +154,7 @@ export function startMotion(openViewer) {
   const particles = createParticles(canvas, mountain)
   const contact = $('.contact')
   let raf, geometry, lastFrame, scroll = scrollY
+  let photoProgress = 0
   function schedule() {
     if (!raf) raf = requestAnimationFrame(render)
   }
@@ -193,6 +194,11 @@ export function startMotion(openViewer) {
     }
     const filmBox = film.getBoundingClientRect()
     const moezBox = moezStage.getBoundingClientRect()
+    const aboutStart = about.getBoundingClientRect().top + scrollY
+    const photoStart = canvas.getBoundingClientRect().top + scrollY
+    // A direct jump to About should develop the photo if it fits next to the bio.
+    const visible = stageBox.height - (photoStart - aboutStart) - bar.offsetHeight
+    const travel = stageBox.height * .78
     geometry = {
       mobile: getComputedStyle($('.lead')).display === 'flex',
       width: stageBox.width, height: stageBox.height,
@@ -204,9 +210,8 @@ export function startMotion(openViewer) {
       filmY: filmBox.top - moezBox.top + filmBox.height / 2,
       side: filmBox.height,
       controlY: controls.offsetTop + controls.offsetHeight/2,
-      aboutStart: about.getBoundingClientRect().top + scrollY,
-      photoStart: canvas.getBoundingClientRect().top + scrollY,
-      photoTravel: Math.min(stageBox.height * .86, canvas.offsetHeight * .72),
+      aboutStart, photoStart,
+      photoTravel: visible >= canvas.offsetHeight ? Math.min(travel, visible) : Math.max(travel, canvas.offsetHeight),
       contactStart: contact.offsetTop,
       bottom: document.documentElement.scrollHeight - innerHeight,
     }
@@ -377,9 +382,15 @@ export function startMotion(openViewer) {
     const contactEnd = Math.min(g.contactStart - .47*g.height, g.bottom - 1)
     const contactProgress = reduced ? 1 : ease(g.contactStart - .93*g.height, contactEnd, y)
     setFocus(contact, contactProgress, 45)
-    const photoProgress = reduced ? 1 : clamp((y-g.photoStart+g.height)/g.photoTravel)
+    // Give the grains time to settle even after a quick flick or anchor jump.
+    // Reversing the scroll retraces the same path without restarting a timer.
+    const target = clamp((y - g.photoStart + g.height) / g.photoTravel)
+    const step = 1 - (1 - amount) ** .35
+    photoProgress = reduced ? 1 : mix(photoProgress, target, step)
+    if (Math.abs(photoProgress - target) < .002) photoProgress = target
+    else if (!reduced) schedule()
     if (photoProgress > 0 && photoProgress < 1) particles(photoProgress, document.documentElement.classList.contains('dark'))
-    const crossfade = ease(.78,1,photoProgress)
+    const crossfade = ease(.65, .97, photoProgress)
     canvas.style.opacity = 1-crossfade
     mountain.style.opacity = crossfade
   }

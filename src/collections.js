@@ -1,7 +1,7 @@
 import { collections, previewSource } from './photos.js'
 import './collections.css'
 
-// Pair each portrait with a landscape and finish on a monochrome panorama.
+// Pair each portrait with a landscape, with a wider format for the last two series.
 const covers = {
   'Moez Street': 'moez-street',
   Landscapes: 'glacial-blue',
@@ -10,6 +10,7 @@ const covers = {
   'Formula 1': 'at-the-apex',
   Events: 'lantern-light',
   'Black and white': 'sheer-rock',
+  'VSCO features': 'koi',
 }
 
 export function createCollections(page, openViewer) {
@@ -39,7 +40,7 @@ export function createCollections(page, openViewer) {
     button.type = 'button'
     button.setAttribute('aria-haspopup', 'dialog')
     button.className = 'album-cover'
-    button.dataset.format = name === 'Black and white' ? 'panorama'
+    button.dataset.format = ['Black and white', 'VSCO features'].includes(name) ? 'panorama'
       : cover.width > cover.height ? 'landscape' : 'portrait'
     button.innerHTML = `
       <span class="album-image"></span>
@@ -47,12 +48,17 @@ export function createCollections(page, openViewer) {
       <span class="album-count">${photos.length} ${photos.length === 1 ? 'photo' : 'photos'}</span>
       <svg aria-hidden="true"><use href="#arrow"/></svg>`
 
-    const image = new Image(cover.width, cover.height)
-    image.loading = 'lazy'
-    image.decoding = 'async'
-    image.alt = ''
-    image.src = previewSource(cover)
-    button.querySelector('.album-image').append(image)
+    const frame = button.querySelector('.album-image')
+    const triptych = name === 'VSCO features'
+    if (triptych) frame.classList.add('vsco-trio')
+    for (const photo of triptych ? photos : [cover]) {
+      const image = new Image(photo.width, photo.height)
+      image.loading = 'lazy'
+      image.decoding = 'async'
+      image.alt = ''
+      image.src = previewSource(photo)
+      frame.append(image)
+    }
     button.onclick = () => openViewer(photos, 0, button, true)
     list.append(button)
   }

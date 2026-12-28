@@ -1,87 +1,62 @@
-.race {
-  height: calc(var(--vh) + 155svh);
-  background: #192323;
-  color: #fff;
-  position: relative;
-}
+.race { height: calc(var(--vh) + 174svh); position: relative; }
 .race-stage {
   position: sticky;
   top: 0;
   height: var(--vh);
-  overflow: clip;
+  width: min(1260px, 100% - var(--gutter) * 2);
+  margin-inline: auto;
+  padding-block: max(calc(var(--bar) + 24px), 10svh) max(28px, 6svh);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: clamp(20px, 4.4svh, 54px);
+}
+.race-header, .race-foot {
   display: flex;
-  flex-direction: column;
   justify-content: space-between;
   align-items: center;
-  padding-block: max(calc(var(--bar) + 24px), 12svh) max(30px, 6svh);
+  gap: 10px;
 }
-.race-scene,
-.race-scene img,
-.race-scene canvas,
-.race-scene::after {
-  position: absolute;
-  inset: 0;
-  height: 100%;
-  width: 100%;
-}
-.race-scene { cursor: zoom-in; }
-.race-scene:focus-visible { outline-offset: -6px; outline-color: white; }
+.race-header h2 { font-size: clamp(44px, 5vw, 74px); }
+.race-scene { position: relative; cursor: zoom-in; }
+.race-scene img, .race-scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .race-still { object-fit: cover; object-position: 52% 39%; }
-.race-finish { object-fit: cover; object-position: 39% 61%; opacity: 0; }
-.race-scene::after {
-  content: "";
-  background: linear-gradient(#04110fc9, #07141138 29%, transparent 45%, transparent 62%, #040b0e94);
-}
-.race-header {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  pointer-events: none;
-}
-.race-header h2 { font-size: clamp(46px, 5.3vw, 84px); }
-.race-header .pill, .race-strip {
-  color: white;
-  background: #1013157a;
-  border: 1px solid #ffffff42;
-  backdrop-filter: blur(20px) saturate(150%);
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
-  box-shadow: 0 5px 22px #080b0b24;
-}
-.race-header .pill { pointer-events: auto; }
-.race-strip {
-  position: relative;
-  display: flex;
-  gap: 7px;
-  padding: 8px;
-  border-radius: 20px;
-}
+.race-strip { display: flex; gap: 9px; }
 .race-strip button {
-  width: clamp(44px, 14vw, 84px);
-  height: clamp(44px, 12vw, 58px);
-  border-radius: 12px;
+  width: clamp(45px, 6vw, 78px);
+  height: clamp(44px, 4.3vw, 55px);
   overflow: hidden;
-  opacity: .75;
-  transition: opacity .2s, transform .2s;
+  border-radius: 7px;
+  opacity: .68;
+  transition: transform .26s, opacity .26s;
 }
 .race-strip img { width: 100%; height: 100%; object-fit: cover; }
-.race-strip [data-current] { opacity: 1; outline: 2px solid white; outline-offset: 1px; }
-.race-strip button:focus-visible { opacity: 1; outline: 3px solid #69b8ff; }
+.race-strip [aria-pressed="true"] { opacity: 1; outline: 1.5px solid var(--ink); outline-offset: 3px; }
+.race-strip button:focus-visible { opacity: 1; outline: 3px solid var(--accent); }
+.race-caption { display: flex; align-items: center; gap: 16px; font-size: 15px; font-weight: 550; }
+.race-caption::before { content: ""; height: 1px; width: 65px; background: var(--line); }
 @media (hover: hover) {
   .race-strip button:hover { opacity: 1; transform: translateY(-2px); }
-  .race-header .pill:not(.primary):hover { background: #151b1cb8; }
 }
-@media (max-width: 640px) {
-  .race-header { flex-direction: column; align-items: start; gap: 18px; }
-  .race-header .pill { font-size: 14px; }
-  .race-stage { padding-bottom: 8svh; }
+@media (max-width: 720px) and (orientation: portrait) {
+  .race-stage { padding-top: max(calc(var(--bar) + 14px), 11svh); padding-bottom: 8svh; gap: 3.5svh; }
+  .race-header { align-items: flex-start; }
+  .race-header .pill { min-height: 40px; font-size: 14px; padding-inline: 12px; }
+  .race-header h2 { font-size: clamp(31px, 9vw, 43px); }
+  .race-foot { flex-direction: column; gap: 14px; }
+  .race-strip button { width: min(15vw, 74px); height: clamp(42px, 13vw, 60px); }
+  .race-caption::before { display: none; }
+  .race-caption { font-size: 14px; }
 }
-@media (max-height: 520px) {
-  .race-stage { padding-block: var(--bar) 15px; }
-  .race-header { flex-direction: row; align-items: center; }
-  .race-header h2 { font-size: 36px; }
-  .race-strip button { width: 58px; height: 40px; }
+@media (max-height: 520px) and (orientation: landscape) {
+  .race { --vh: 100svh; }
+  .race-stage { padding-block: calc(var(--bar) + 8px) 14px; gap: 12px; }
+  .race-header h2 { font-size: 34px; }
+  .race-header .pill { min-height: 36px; }
+  .race-strip button { width: min(11vw, 56px); height: 36px; }
+}
+@media (max-width: 580px) and (orientation: landscape) {
+  .race-caption::before { display: none; }
+  .race-caption { white-space: nowrap; font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .race { height: var(--vh); }

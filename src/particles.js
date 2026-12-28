@@ -46,7 +46,7 @@ export function createParticles(canvas, img) {
       return
     }
     if (!img.naturalWidth) return
-    const p = Math.max(0, Math.min(1, progress / 0.8))
+    const p = Math.max(0, Math.min(1, progress / 0.93))
     const scale = Math.min(1.3, window.devicePixelRatio, 560 / canvas.clientWidth)
     const w = Math.round(canvas.clientWidth * scale)
     const h = Math.round(canvas.clientHeight * scale)
@@ -65,7 +65,7 @@ export function createParticles(canvas, img) {
     // Accumulate four neighboring alpha values per grain for subpixel drift.
     const data = frame.data
     for (let i = 3; i < data.length; i += 4) data[i] = 0
-    const spread = (1 - p) ** 2.5
+    const spread = (1 - p) ** 1.72
     const curl = p * spread
     const opacity = 68 + 280 * p
     const fade = 7 / Math.min(w, h)

@@ -19,6 +19,20 @@
         <circle cx="12" cy="12" r="4.5"/>
         <circle fill="currentColor" stroke="none" cx="17.65" cy="6.4" r="1.2"/>
       </symbol>
+      <symbol id="vsco" viewBox="0 0 32 32">
+        <g stroke-linecap="butt" stroke-width="1.45">
+          <circle cx="16" cy="16" r="14.3"/>
+          <circle cx="16" cy="16" r="10.7"/>
+          <circle cx="16" cy="16" r="7.15"/>
+          <circle cx="16" cy="16" r="12.5" pathLength="24" stroke-width="3.7" stroke-dasharray=".38 .62"/>
+          <circle cx="16" cy="16" r="8.9" pathLength="12" stroke-width="3.7" stroke-dasharray=".28 .72"/>
+        </g>
+      </symbol>
+      <symbol id="medal" viewBox="0 0 32 32">
+        <path d="m10 19-3 11 6-3 3 3 3-3 6 3-3-11"/>
+        <circle cx="16" cy="12" r="10"/>
+        <path d="m16 5 2 5 5 2-5 2-2 5-2-5-5-2 5-2z" stroke-width="1.5"/>
+      </symbol>
       <symbol id="moon" viewBox="0 0 24 24">
         <path d="M20.6 14a9 9 0 0 1-10.8-10.7A9 9 0 1 0 20.6 14Z" fill="currentColor" stroke="none"/>
       </symbol>
@@ -117,18 +131,20 @@
 
     <section class="race" id="formula-1" aria-labelledby="race-title">
       <div class="race-stage">
+        <div class="race-header">
+          <h2 id="race-title">Formula 1</h2>
+          <button class="pill open-set" data-collection="Formula 1" aria-haspopup="dialog">
+            View collection <svg><use href="#chevron"/></svg>
+          </button>
+        </div>
         <button class="race-scene" aria-haspopup="dialog" aria-label="View At the Apex">
           <img class="race-still" alt="" loading="lazy">
           <canvas aria-hidden="true"></canvas>
-          <img class="race-finish" alt="" loading="lazy">
         </button>
-        <div class="wrap race-header">
-          <h2 id="race-title">Formula 1</h2>
-          <button class="pill open-set" data-collection="Formula 1" aria-haspopup="dialog">
-            <svg><use href="#grid"/></svg> View collection
-          </button>
+        <div class="race-foot">
+          <div class="race-strip" role="group" aria-label="Formula 1 photographs"></div>
+          <span class="race-caption" aria-hidden="true"></span>
         </div>
-        <div class="race-strip" role="group" aria-label="Formula 1 photographs"></div>
       </div>
     </section>
 
@@ -139,10 +155,19 @@
         <p>I love taking photos. I’m drawn to the little things, like a reflection in a window or the way light catches a carved ceiling.</p>
         <div class="recognition">
           <h3>Awards &amp; achievements</h3>
-          <dl>
-            <div><dt>VSCO</dt><dd>3 features</dd></div>
-            <div><dt>Finding Calista</dt><dd>Winner</dd></div>
-          </dl>
+          <div class="award-row">
+            <a class="award-link" href="https://www.vsco.co/" target="_blank" rel="noopener noreferrer" aria-label="VSCO website">
+              <svg aria-hidden="true"><use href="#vsco"/></svg>VSCO
+            </a>
+            <button class="open-set award-count" data-collection="VSCO features" aria-label="Browse all three VSCO features" aria-haspopup="dialog">
+              3 features <svg aria-hidden="true"><use href="#chevron"/></svg>
+            </button>
+          </div>
+          <div class="vsco-trio" role="group" aria-label="Featured on VSCO"></div>
+          <a class="award-row award-link" href="https://globalnews.ca/news/1143458/local-photo-contest-keeps-memory-of-calista-fleming-alive/" target="_blank" rel="noopener noreferrer" aria-label="Finding Calista, second place. Read about the contest in Global News">
+            <svg aria-hidden="true"><use href="#medal"/></svg>Finding Calista
+            <span>Second place <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
         </div>
         <button class="pill open-set" data-collection="All" aria-haspopup="dialog"><svg><use href="#grid"/></svg> All photographs</button>
       </div>
