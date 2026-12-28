@@ -87,6 +87,10 @@ export function createViewer() {
     for (const filter of filters.children) {
       filter.setAttribute('aria-pressed', String(filter.textContent === category))
     }
+    const active = filters.querySelector('[aria-pressed="true"]')
+    if (active && filters.scrollWidth > filters.clientWidth) {
+      active.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'instant' })
+    }
     thumbnails.replaceChildren(...photos.map((photo, position) => {
       const button = document.createElement('button')
       button.dataset.photo = photo.id

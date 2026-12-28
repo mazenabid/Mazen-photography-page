@@ -1,7 +1,7 @@
-// Generate display copies without modifying submitted JPEGs.
+// Generate display copies without modifying submitted photographs.
 import { mkdir, stat } from 'node:fs/promises'
 import { statSync } from 'node:fs'
-import { photos, collections, featured, moezReel, awardPhotos } from '../src/photos.js'
+import { photos, collections, featured, moezReel, awardPhotos, imageFile } from '../src/photos.js'
 import { join, resolve } from 'node:path'
 import sharp from 'sharp'
 
@@ -25,7 +25,7 @@ async function processQueue() {
   while (queue.length) {
     const photo = queue.pop()
     const award = awardPhotos.has(photo)
-    const source = join(root, 'images', photo.id + '.jpg')
+    const source = join(root, 'images', imageFile(photo))
     const changed = Math.max(recipe, (await stat(source)).mtimeMs)
     for (const { folder, edge, quality } of sizes) {
       const out = join(root, folder, photo.id + '.webp')

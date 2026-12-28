@@ -9,6 +9,8 @@ const covers = {
   'City life': 'passing-figure',
   'Formula 1': 'at-the-apex',
   Events: 'lantern-light',
+  'Queen City Ex': 'blue-hour-swings',
+  'Regina portraits': 'after-sundown',
   'Black and white': 'sheer-rock',
   'VSCO features': 'koi',
 }

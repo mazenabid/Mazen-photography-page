@@ -68,7 +68,7 @@ export const photos = [
   { id: 'on-the-steps', title: 'On the Steps', width: 1920, height: 2560, alt: 'People in winter coats gather by a stairway with a flag and a sign in black and white' },
   { id: 'harbour-view', title: 'Harbour View', width: 2560, height: 1440, alt: 'From above the treetops, a glass tower frames boats on a bright bay backed by mountains' },
   { id: 'the-viewing-deck', title: 'The Viewing Deck', width: 1942, height: 2560, alt: 'Wet wooden decking and black railings lead toward snowy peaks under low clouds' },
-  { id: 'a-break-in-the-clouds', title: 'A Break in the Clouds', width: 784, height: 522, alt: 'A snow-lined mountain summit emerges from a bank of cloud into blue sky' },
+  { id: 'a-break-in-the-clouds', title: 'A Break in the Clouds', width: 2444, height: 1624, format: 'webp', alt: 'A snow-lined mountain summit emerges from a bank of cloud into blue sky' },
   { id: 'two-white-lines', title: 'Two White Lines', width: 2560, height: 1702, alt: 'A plane trails two thin white lines across a clear sky toward a bank of cloud' },
   { id: 'alpenglow', title: 'Alpenglow', width: 2560, height: 1702, alt: 'Pink clouds and snow streaked with evening light rise beyond dark city rooftops' },
   { id: 'amber-clouds', title: 'Amber Clouds', width: 1702, height: 2560, alt: 'A thick bank of amber clouds hangs over silhouetted towers and a distant mountain range' },
@@ -81,6 +81,22 @@ export const photos = [
   { id: 'alberta-ridge', title: 'Ridgeline', width: 1081, height: 571, alt: 'Streaks of snow on a dark mountain ridge under an overcast sky' },
   { id: 'alberta-rooftop', title: 'Cloud Cover', width: 1081, height: 571, alt: 'A slanting roof and a glimpse of a peak beneath heavy clouds' },
   { id: 'dusk-over-the-rooftops', title: 'Dusk over the Rooftops', width: 1702, height: 2560, alt: 'A strip of peach sky separates dark red clouds from a roofline dotted with lit windows' },
+  { id: 'above-the-midway', format: 'webp', title: 'Above the Midway', width: 3840, height: 2553, alt: 'Swing riders sweep past a sunlit Ferris wheel at Queen City Ex' },
+  { id: 'midway-dusk', format: 'webp', title: 'Midway at Dusk', width: 3840, height: 2687, alt: 'Visitors walk between fairground stalls under streaks of orange cloud' },
+  { id: 'last-swing', format: 'webp', title: 'Last Swing', width: 3840, height: 2553, alt: 'Swing chairs traced in silhouette against a pink evening sky' },
+  { id: 'blue-hour-swings', format: 'webp', title: 'Blue Hour', width: 3840, height: 2553, alt: 'Riders fan out beneath a carousel lit with turquoise bulbs' },
+  { id: 'pizza-and-neon', format: 'webp', title: 'Pizza and Neon', width: 3840, height: 2682, alt: 'A glowing pizza stand and a Ferris wheel above the crowd at dusk' },
+  { id: 'high-rise', format: 'webp', title: 'High Rise', width: 3277, height: 4421, alt: 'A ring of purple lights at the top of a fairground tower' },
+  { id: 'star-dancer', format: 'webp', title: 'Star Dancer', width: 3840, height: 2553, alt: 'A green ride tilts diagonally into the night sky' },
+  { id: 'ring-of-fire', format: 'webp', title: 'Ring of Fire', width: 3840, height: 5775, alt: 'A loop of orange lights rises against deep blue clouds' },
+  { id: 'colour-wheel', format: 'webp', title: 'Colour Wheel', width: 3840, height: 2370, alt: 'Coloured spokes radiate from the centre of a Ferris wheel at night' },
+  { id: 'prairie-evening', format: 'webp', title: 'Prairie Evening', width: 3840, height: 2553, alt: 'A man in a dark jacket looks across a field under a fiery orange sky' },
+  { id: 'pink-hour', format: 'webp', title: 'Pink Hour', width: 3840, height: 2553, alt: 'A smiling man in a backwards pink cap in the fading prairie light' },
+  { id: 'after-sundown', format: 'webp', title: 'After Sundown', width: 3774, height: 5676, alt: 'A man in a two-tone jacket leans against a railing above city lights' },
+  { id: 'the-diagonal', format: 'webp', title: 'The Diagonal', width: 3840, height: 2553, alt: 'A figure on a green-edged staircase against a yellow brick wall' },
+  { id: 'level-four', format: 'webp', title: 'Level Four', width: 3840, height: 2553, alt: 'Two friends stand beneath concrete beams in a parking garage' },
+  { id: 'upper-deck', format: 'webp', title: 'Upper Deck', width: 3754, height: 5646, alt: 'A man perched on a white railing above a dimly lit parking deck' },
+  { id: 'cafe-night', title: 'Café Night', width: 6016, height: 4000, alt: 'Two guests greet each other across a table at Arab Night in a crowded hall' },
 ]
 const byId = new Map(photos.map(photo => [photo.id, photo]))
 export const findPhoto = id => byId.get(id)
@@ -119,8 +135,17 @@ export const collections = {
     'alberta-rooftop', 'through-the-window', 'the-foothills', 'alberta-bear', 'alberta-pines',
     'snow-line', 'the-lookout-tower', 'across-the-river', 'alberta-ridge', 'alberta-mist', 'silver-strait',
   ].map(findPhoto),
+  'Queen City Ex': [
+    'above-the-midway', 'midway-dusk', 'last-swing',
+    'blue-hour-swings', 'pizza-and-neon', 'high-rise',
+    'star-dancer', 'ring-of-fire', 'colour-wheel',
+  ].map(findPhoto),
+  'Regina portraits': [
+    'prairie-evening', 'pink-hour', 'after-sundown',
+    'the-diagonal', 'level-four', 'upper-deck',
+  ].map(findPhoto),
   'Events': [
-    'lantern-light', 'the-speaker', 'on-the-steps',
+    'lantern-light', 'cafe-night', 'the-speaker', 'on-the-steps',
   ].map(findPhoto),
 }
 
@@ -138,10 +163,12 @@ export const moezReel = [
   'moez-street', 'moez-ceiling', 'moez-gold', 'moez-glass', 'moez-mihrab',
 ].map(findPhoto)
 
-// These smaller photographs have full-resolution, lossless display copies.
+export const imageFile = photo => photo.id + '.' + (photo.format || 'jpg')
+
+// These award photographs have full-resolution, lossless display copies.
 export const awardPhotos = new Set([...collections['VSCO features'], findPhoto('framing-regina')])
 export const previewSource = ({ id }) => window.portfolioPhotos?.[id] || '/previews/' + id + '.webp'
 export const imageSource = photo => awardPhotos.has(photo)
   ? previewSource(photo)
-  : window.portfolioPhotos?.[photo.id] || '/images/' + photo.id + '.jpg'
+  : window.portfolioPhotos?.[photo.id] || '/images/' + imageFile(photo)
 export const thumbnailSource = ({ id }) => window.portfolioThumbs?.[id] || '/thumbs/' + id + '.webp'
