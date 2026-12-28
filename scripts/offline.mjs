@@ -14,6 +14,7 @@ const dist = resolve(import.meta.dirname, '../dist')
 const output = resolve(import.meta.dirname, '../../Mazen-Inlay.html')
 const read = path => readFileSync(join(dist, path), 'utf8')
 const mime = {
+  '.mp4': 'video/mp4',
   '.jpg': 'image/jpeg',
   '.png': 'image/png',
   '.webp': 'image/webp',
@@ -60,7 +61,7 @@ html = html
   .replace(/<link\b[^>]*rel="preload"[^>]*>/g, '')
   .replace(/<link\b[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/g,
     (_, path) => inlineStylesheet(path))
-  .replace(/\b(src|href)="(\/[^"]+)"/g,
+  .replace(/\b(src|href|poster)="(\/[^"]+)"/g,
     (_, attribute, path) => `${attribute}="${dataUri(path)}"`)
 
 // Assign the dictionary before the application initializes. The replacement

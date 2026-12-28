@@ -1,6 +1,6 @@
 # Mazen Photography · Inlay
 
-Mazen’s [@mazzenph](https://www.instagram.com/mazzenph/) portfolio includes 96 photographs in ten collections. The 17 photographs in Black and white also appear in their original collections. The site uses vanilla JavaScript and Vite.
+Mazen’s [@mazzenph](https://www.instagram.com/mazzenph/) portfolio includes 96 photographs in ten collections and one short aerial film. The 17 photographs in Black and white also appear in their original collections. The site uses vanilla JavaScript and Vite.
 
 ## Run locally
 
@@ -22,6 +22,8 @@ The first run generates WebP thumbnails and previews with Sharp. Later runs reus
 The opening reel unfolds into Landscapes and City life. Scroll on to see the minarets of Moez Street in Cairo give way to the painted rosette in *Ceiling of Stars*. An eight-pointed star frames the rosette before the photograph fills the screen.
 
 In **Formula 1**, diagonal strips part to reveal the car from *At the Apex*. The grandstand and wheel fill the number 55 behind it. As the car leaves the frame, the strips come together in *Trackside*. Scroll up to reverse the sequence. Select the scene to open the original photograph or choose any of the five photographs in the strip.
+
+**From Above** combines seven five-second clips into a silent 28.6-second aerial film. Scroll through the pinned section at `#from-above` or choose **Play film** for the full frame with native controls. The online player loads the 1080p MP4 on demand. The offline copy reuses the 720p scroll video. Reduced motion keeps a still poster and the play button.
 
 Under **About**, select any of the three VSCO features or *Framing Regina* to open the photograph in the viewer. The VSCO icon opens the platform. The Finding Calista medal links to the archived contest page and **Second place** opens [Mazen’s original post](https://www.instagram.com/p/B9N9UbOAKYG/?img_index=1).
 

@@ -65,5 +65,17 @@ export function createCollections(page, openViewer) {
     list.append(button)
   }
 
+  const film = document.createElement('a')
+  film.className = 'album-cover'
+  film.href = '#from-above'
+  film.dataset.format = 'panorama'
+  film.innerHTML = `
+    <span class="album-image"><img alt="" loading="lazy"></span>
+    <span class="album-title">From Above</span>
+    <span class="album-count">Aerial film · 00:29</span>
+    <svg aria-hidden="true"><use href="#arrow"/></svg>`
+  film.querySelector('img').src = document.querySelector('.aerial video').poster
+  list.append(film)
+
   return page.querySelector('h1')
 }

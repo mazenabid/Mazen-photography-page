@@ -105,6 +105,7 @@ const homeTitle = document.title
 let heading
 
 function route() {
+  if ($('.cinema').open) $('.cinema').close()
   const atIndex = location.hash === '#collections'
   if (atIndex !== home.hidden) {
     if ($('.viewer').open) $('.viewer').close()

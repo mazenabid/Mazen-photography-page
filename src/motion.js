@@ -1,3 +1,4 @@
+import { createAerial } from './aerial.js'
 import { featured, moezReel, previewSource, imageSource } from './photos.js'
 import { createInlay, cutout } from './inlay.js'
 import { createRace } from './race.js'
@@ -159,6 +160,7 @@ export function startMotion(openViewer) {
   function schedule() {
     if (!raf) raf = requestAnimationFrame(render)
   }
+  const aerial = createAerial()
   const race = createRace(openViewer, schedule)
   const rolodex = photoWheel(reel, featured, openViewer, schedule)
   const rail = photoWheel(film, moezReel, openViewer, schedule, true)
@@ -182,6 +184,7 @@ export function startMotion(openViewer) {
   function measure() {
     if (portfolio.hidden) return
     race.measure()
+    aerial.measure()
     const stageBox = stage.getBoundingClientRect()
     const box = $('.reel-anchor').getBoundingClientRect()
     const gallery = work.getBoundingClientRect()
@@ -378,6 +381,7 @@ export function startMotion(openViewer) {
     unfold(reduced ? 0 : y >= g.travel - 1 ? 1 : clamp(y/g.travel), amount)
     showMoez(y, amount, reduced)
     race.draw(y, reduced)
+    aerial.draw(y, reduced)
     const aboutProgress = reduced ? 1 : ease(-.89, -.1, (y - g.aboutStart) / g.height)
     setFocus(bio, aboutProgress, 50)
     const contactEnd = Math.min(g.contactStart - .38*g.height, g.bottom - 1)
@@ -409,7 +413,7 @@ export function startMotion(openViewer) {
     }
   })
   addEventListener('keydown', e => {
-    if (portfolio.hidden || e.defaultPrevented || $('dialog').open || e.metaKey || e.altKey || e.ctrlKey) return
+    if (portfolio.hidden || e.defaultPrevented || $('dialog[open]') || e.metaKey || e.altKey || e.ctrlKey) return
     if (!['ArrowRight','ArrowLeft'].includes(e.key)) return
     const step = e.key === 'ArrowRight' ? 1 : -1
     if (scrollY < (motionOff.matches ? geometry.height*.6 : geometry.travel*.55)) rolodex.choose(step)
