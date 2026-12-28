@@ -91,6 +91,10 @@
   box-shadow: 0 12px 50px #0003;
   object-fit: contain;
 }
+/* Keep small originals crisp on high-density displays while filling narrow phones. */
+@media (min-resolution: 1.5dppx) {
+  .viewer figure img { max-width: min(100%, max(420px, var(--award-limit, 100%))); }
+}
 .viewer figure[aria-busy]::before {
   content: '';
   width: 28px;
@@ -181,6 +185,7 @@
   object-fit: cover;
   transition: transform .45s cubic-bezier(.2,.7,.3,1);
 }
+.viewer [data-photo="framing-regina"] img { object-position: 33% center; }
 @media (hover: hover) {
   .viewer .round:hover { background: #ffffff32; }
   .viewer .filters [aria-pressed="false"]:hover { color: white; }

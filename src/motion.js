@@ -15,7 +15,7 @@ function ease(from, to, value) {
 function setFocus(el, amount, distance = 32) {
   el.style.opacity = amount
   el.style.filter = amount < 1 ? 'blur(' + (1 - amount) * 12 + 'px)' : ''
-  el.style.transform = 'translateY(' + (1 - amount) * distance + 'px)'
+  el.style.transform = amount === 1 ? '' : 'translateY(' + (1 - amount) * distance + 'px)'
 }
 
 function photoWheel(holder, photos, openViewer, paint, repeat = false) {
@@ -153,6 +153,7 @@ export function startMotion(openViewer) {
   const canvas = $('.particle-photo canvas')
   const particles = createParticles(canvas, mountain)
   const contact = $('.contact')
+  const contactContent = $('.contact-content')
   let raf, geometry, lastFrame, scroll = scrollY
   let photoProgress = 0
   function schedule() {
@@ -379,9 +380,11 @@ export function startMotion(openViewer) {
     race.draw(y, reduced)
     const aboutProgress = reduced ? 1 : ease(-.89, -.1, (y - g.aboutStart) / g.height)
     setFocus(bio, aboutProgress, 50)
-    const contactEnd = Math.min(g.contactStart - .47*g.height, g.bottom - 1)
-    const contactProgress = reduced ? 1 : ease(g.contactStart - .93*g.height, contactEnd, y)
-    setFocus(contact, contactProgress, 45)
+    const contactEnd = Math.min(g.contactStart - .38*g.height, g.bottom - 1)
+    const contactProgress = reduced ? 1 : ease(g.contactStart - .82*g.height, contactEnd, y)
+    // Leave the section and footer on the page without a blurring filter.
+    contactContent.style.opacity = contactProgress
+    contactContent.style.translate = contactProgress === 1 ? '' : '0 ' + (1 - contactProgress) * 24 + 'px'
     // Give the grains time to settle even after a quick flick or anchor jump.
     // Reversing the scroll retraces the same path without restarting a timer.
     const target = clamp((y - g.photoStart + g.height) / g.photoTravel)

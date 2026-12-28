@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-The first run generates WebP thumbnails and previews with Sharp. Later runs reuse them until the source JPEG or the image processing script changes.
+The first run generates WebP thumbnails and previews with Sharp. Later runs reuse them until the source JPEG, photo catalog or image processing script changes.
 
 - `npm run build` builds the static site in `dist/`. Serve this directory at the root of a website.
 - `npm run preview` lets you check the production build locally.
@@ -37,7 +37,7 @@ Use `#moez` for the street view, `#inlay` for the star, `#formula-1` for the rac
 - Choose the index covers in `src/collections.js`. The VSCO cover uses all three photographs in collection order. The same order appears under Awards & achievements.
 - The car outline in `src/apex.js` follows the original crop of `at-the-apex.jpg`. The scroll timing, number and moving panels are in `src/race.js`. The browser draws these layers on a canvas and leaves the photographs unchanged.
 - Edit the biography, awards and contact links in `index.html`. Both Instagram links use `@mazzenph`.
-- The online viewer loads the full JPEG on demand. The grid uses thumbnails up to 540 pixels on the long edge. The scroll sequence uses previews, except for *Ceiling of Stars* and *At the Apex*, which use full JPEGs.
+- The three VSCO features and *Framing Regina* use lightly sharpened, lossless WebP copies at their original dimensions. The online viewer loads the full JPEG for other photographs. The grid uses thumbnails up to 540 pixels on the long edge. The scroll sequence uses previews, except for *Ceiling of Stars* and *At the Apex*, which use full JPEGs.
 - Local font files come from Fontsource. Their licenses are in `public/licenses/`.
 
 All photography is by Mazen. The gallery combines his supplied JPEGs with selections from [Alberta in black and white](https://www.instagram.com/p/CriL4klOunG/) and [Sun Glitter](https://www.instagram.com/reel/DbAYJyTtImq/).

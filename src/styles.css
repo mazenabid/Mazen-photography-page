@@ -19,6 +19,7 @@
   --control-shadow: 0 5px 35px #18182621, 0 2px 5px #18182606;
   --gutter: max(5vw, 30px);
   --bar: 50px;
+  --footer-height: 96px;
   --vh: max(100svh, 570px);
   font-family: "DM Sans", -apple-system, BlinkMacSystemFont, Helvetica, sans-serif;
   letter-spacing: -.018em;
@@ -103,7 +104,15 @@ svg {
 .bar { height: var(--bar); }
 .bar a, .bar button { min-height: 42px; display: flex; align-items: center; transition: color .2s; }
 .brand { font-weight: 700; font-size: 15px; gap: .26em; letter-spacing: -.03em; margin-right: auto; }
-.brand .sign { height: 22px; width: 22px; stroke-width: 1.8; stroke-linecap: butt; stroke-linejoin: miter; margin-right: 5px; }
+.brand .sign { height: min(38px, var(--bar) - 8px); width: auto; margin-right: 6px; }
+.dark .brand .sign { --crest-light: 1.24; }
+@media (hover: hover) and (pointer: fine) {
+  .brand .sign {
+    filter: grayscale(1) brightness(var(--crest-light, 1));
+    transition: filter .4s ease, scale .4s ease;
+  }
+  .brand:is(:hover, :focus-visible) .sign { filter: none; scale: 1.08; }
+}
 .brand span { color: var(--soft); font-weight: 500; }
 .book { color: var(--accent); font-weight: 600; }
 nav { margin-left: 30px; gap: 30px; color: var(--contrast); }
@@ -412,8 +421,10 @@ h1 span { display: block; color: var(--contrast); }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .recognition button:hover img { transform: scale(1.045); }
 }
-.contact-links { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: center; gap: 12px; }
-.contact-links .pill { min-height: 48px; font-size: 16px; white-space: nowrap; }
+.contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.contact-links .pill { min-height: 48px; font-size: 16px; white-space: nowrap; gap: 9px; }
+.contact-links .pill svg { width: 19px; height: 19px; margin: 0; stroke-width: 1.8; }
+.contact-links .message { color: var(--ink); }
 .more-collections { display: flex; width: fit-content; margin-inline: auto; }
 .more-collections:hover svg { translate: 3px 0; }
 nav a[aria-current="page"] { color: var(--ink); font-weight: 660; }
@@ -426,14 +437,21 @@ nav a[aria-current="page"] { color: var(--ink); font-weight: 660; }
 .particle-photo img, .particle-photo canvas { position: absolute; inset: 0; }
 .particle-photo img { opacity: 0; }
 .particle-photo canvas { width: 100%; height: 100%; pointer-events: none; }
-.contact { text-align: center; padding-bottom: clamp(110px, 18svh, 230px); }
-.contact .rule { margin-bottom: clamp(94px, 15svh, 200px); }
+.contact {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  min-height: calc(100svh - var(--footer-height));
+  padding-block: calc(var(--bar) + 32px) 32px;
+}
+.contact-content { width: 100%; }
+.contact-crest { width: clamp(92px, 15svh, 140px); height: auto; margin: 0 auto clamp(20px, 3svh, 32px); }
 .contact p { margin: 22px auto 30px; }
 .primary { background: #0066cd; color: white; min-height: 48px; font-size: 16px; }
-.primary svg { font-size: 19px; }
 footer {
   border-top: 1px solid var(--line);
-  padding: 19px 0 32px;
+  min-height: var(--footer-height);
+  padding-bottom: 13px;
   color: var(--soft);
   display: flex;
   align-items: center;
@@ -471,8 +489,8 @@ footer a { min-height: 44px; display: inline-flex; align-items: center; gap: 6px
     backdrop-filter: saturate(170%) blur(22px);
     -webkit-backdrop-filter: saturate(170%) blur(22px);
   }
-  .brand { width: 44px; height: 44px; font-size: 0; border-radius: 100%; justify-content: center; }
-  .brand .sign { width: 25px; height: 25px; margin-right: 0; }
+  .brand { width: 48px; height: 48px; font-size: 0; border-radius: 100%; justify-content: center; }
+  .brand .sign { width: 40px; height: 40px; margin-right: 0; }
   .book { font-weight: 550; padding: 0 15px 0 20px; border-radius: 40px 0 0 40px; height: 44px; }
   .bar .menu {
     display: flex;
@@ -532,7 +550,7 @@ footer a { min-height: 44px; display: inline-flex; align-items: center; gap: 6px
   .about h2 { margin: 14px 0 20px; }
   .about h2, .contact h2 { font-size: clamp(38px, 11vw, 55px); }
   .particle-photo { width: min(100%, 470px); justify-self: center; }
-  .contact .rule { margin-bottom: 96px; }
+  .contact-crest { width: clamp(94px, 26vw, 122px); }
   .contact p { max-width: 18em; }
   .contact-links { flex-direction: column; width: fit-content; margin-inline: auto; }
   footer { font-size: 12px; }
@@ -569,6 +587,14 @@ footer a { min-height: 44px; display: inline-flex; align-items: center; gap: 6px
   nav .theme { margin-left: -8px; }
   h1 { font-size: min(6.45vw, 10svh); }
   .reel-anchor { width: min(42svh, 31vw); }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .contact { padding-block: calc(var(--bar) + 10px) 20px; }
+  .contact-crest { width: clamp(54px, 18svh, 84px); margin-bottom: 10px; }
+  .contact h2 { font-size: clamp(33px, 9svh, 45px); }
+  .contact p { margin: 10px auto 16px; font-size: 16px; max-width: none; }
+  .contact-links { flex-direction: row; width: auto; }
+  .contact-links .pill { font-size: 14px; min-height: 44px; padding-inline: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }

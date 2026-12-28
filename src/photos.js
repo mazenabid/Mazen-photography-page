@@ -138,6 +138,10 @@ export const moezReel = [
   'moez-street', 'moez-ceiling', 'moez-gold', 'moez-glass', 'moez-mihrab',
 ].map(findPhoto)
 
-export const imageSource = ({ id }) => window.portfolioPhotos?.[id] || '/images/' + id + '.jpg'
+// These smaller photographs have full-resolution, lossless display copies.
+export const awardPhotos = new Set([...collections['VSCO features'], findPhoto('framing-regina')])
 export const previewSource = ({ id }) => window.portfolioPhotos?.[id] || '/previews/' + id + '.webp'
+export const imageSource = photo => awardPhotos.has(photo)
+  ? previewSource(photo)
+  : window.portfolioPhotos?.[photo.id] || '/images/' + photo.id + '.jpg'
 export const thumbnailSource = ({ id }) => window.portfolioThumbs?.[id] || '/thumbs/' + id + '.webp'

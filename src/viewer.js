@@ -1,4 +1,4 @@
-import { collections, imageSource, thumbnailSource } from './photos.js'
+import { awardPhotos, collections, imageSource, thumbnailSource } from './photos.js'
 import './viewer.css'
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -58,6 +58,7 @@ export function createViewer() {
     // A new element prevents the browser from retaining the previous frame
     // under a new caption while a large photograph loads.
     const image = new Image(photo.width, photo.height)
+    if (awardPhotos.has(photo)) image.style.setProperty('--award-limit', Math.round(photo.width * .8) + 'px')
     image.alt = photo.alt
     image.fetchPriority = 'high'
     image.hidden = true
