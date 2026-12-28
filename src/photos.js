@@ -105,6 +105,11 @@ export const collections = {
   'Formula 1': [
     'at-the-apex', 'grandstand', 'wheelspin', 'top-row', 'trackside',
   ].map(findPhoto),
+  'Black and white': [
+    'sheer-rock', 'observation-deck', 'alberta-clouds', 'the-metro-entrance', 'on-the-steps',
+    'alberta-rooftop', 'through-the-window', 'the-foothills', 'alberta-bear', 'alberta-pines',
+    'snow-line', 'the-lookout-tower', 'across-the-river', 'alberta-ridge', 'alberta-mist', 'silver-strait',
+  ].map(findPhoto),
   'Events': [
     'lantern-light', 'the-speaker', 'on-the-steps',
   ].map(findPhoto),

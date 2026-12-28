@@ -1,5 +1,6 @@
 import { featured, moezReel, previewSource, imageSource } from './photos.js'
 import { createInlay, cutout } from './inlay.js'
+import { createRace } from './race.js'
 import { createParticles } from './particles.js'
 
 const $ = selector => document.querySelector(selector)
@@ -133,6 +134,7 @@ function photoWheel(holder, photos, openViewer, paint, repeat = false) {
 // Keep all scroll distances in page coordinates. Measuring only on layout changes
 // avoids reading transformed cards during a frame or pinning the user's input.
 export function startMotion(openViewer) {
+  const portfolio = $('#portfolio')
   const stage = $('.stage')
   const work = $('.work')
   const reel = $('.reel')
@@ -155,6 +157,7 @@ export function startMotion(openViewer) {
   function schedule() {
     if (!raf) raf = requestAnimationFrame(render)
   }
+  const race = createRace(openViewer, schedule)
   const rolodex = photoWheel(reel, featured, openViewer, schedule)
   const rail = photoWheel(film, moezReel, openViewer, schedule, true)
   // Lock the photographed centre of each rosette to the same point as the
@@ -175,6 +178,8 @@ export function startMotion(openViewer) {
   const drawInlay = createInlay($('.inlay'))
 
   function measure() {
+    if (portfolio.hidden) return
+    race.measure()
     const stageBox = stage.getBoundingClientRect()
     const box = $('.reel-anchor').getBoundingClientRect()
     const gallery = work.getBoundingClientRect()
@@ -201,6 +206,7 @@ export function startMotion(openViewer) {
       controlY: controls.offsetTop + controls.offsetHeight/2,
       aboutStart: about.getBoundingClientRect().top + scrollY,
       photoStart: canvas.getBoundingClientRect().top + scrollY,
+      photoTravel: Math.min(stageBox.height * .86, canvas.offsetHeight * .72),
       contactStart: contact.offsetTop,
       bottom: document.documentElement.scrollHeight - innerHeight,
     }
@@ -352,6 +358,7 @@ export function startMotion(openViewer) {
 
   function render(time) {
     raf = 0
+    if (portfolio.hidden) return
     const y = Math.max(scrollY, 0)
     const reduced = motionOff.matches
     const amount = reduced ? 1 : 1 - Math.exp(-Math.min(46, time - (lastFrame ?? time-16)) / 106)
@@ -364,12 +371,13 @@ export function startMotion(openViewer) {
     // Native anchor scrolling can land a fraction of a pixel above the target.
     unfold(reduced ? 0 : y >= g.travel - 1 ? 1 : clamp(y/g.travel), amount)
     showMoez(y, amount, reduced)
+    race.draw(y, reduced)
     const aboutProgress = reduced ? 1 : ease(-.89, -.1, (y - g.aboutStart) / g.height)
     setFocus(bio, aboutProgress, 50)
     const contactEnd = Math.min(g.contactStart - .47*g.height, g.bottom - 1)
     const contactProgress = reduced ? 1 : ease(g.contactStart - .93*g.height, contactEnd, y)
     setFocus(contact, contactProgress, 45)
-    const photoProgress = reduced ? 1 : clamp((y-g.photoStart+g.height)/(.9*g.height))
+    const photoProgress = reduced ? 1 : clamp((y-g.photoStart+g.height)/g.photoTravel)
     if (photoProgress > 0 && photoProgress < 1) particles(photoProgress, document.documentElement.classList.contains('dark'))
     const crossfade = ease(.78,1,photoProgress)
     canvas.style.opacity = 1-crossfade
@@ -387,7 +395,7 @@ export function startMotion(openViewer) {
     }
   })
   addEventListener('keydown', e => {
-    if (e.defaultPrevented || $('dialog').open || e.metaKey || e.altKey || e.ctrlKey) return
+    if (portfolio.hidden || e.defaultPrevented || $('dialog').open || e.metaKey || e.altKey || e.ctrlKey) return
     if (!['ArrowRight','ArrowLeft'].includes(e.key)) return
     const step = e.key === 'ArrowRight' ? 1 : -1
     if (scrollY < (motionOff.matches ? geometry.height*.6 : geometry.travel*.55)) rolodex.choose(step)
@@ -401,5 +409,5 @@ export function startMotion(openViewer) {
   mountain.addEventListener('load', schedule)
   document.fonts.ready.then(measure)
   measure()
-  return schedule
+  return { repaint: schedule, measure }
 }

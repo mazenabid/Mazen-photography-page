@@ -1,5 +1,6 @@
 import { covers, collections, findPhoto, previewSource } from './photos.js'
 import { createViewer } from './viewer.js'
+import { createCollections } from './collections.js'
 import { startMotion } from './motion.js'
 
 const $ = selector => document.querySelector(selector)
@@ -68,24 +69,70 @@ const peak = findPhoto('alberta-clouds')
 mountain.querySelector('img').src = previewSource(peak)
 mountain.onclick = () => openViewer(collections.Landscapes, collections.Landscapes.indexOf(peak), mountain)
 
-const repaint = startMotion(openViewer)
+const motion = startMotion(openViewer)
 $('.theme').onclick = () => {
   const dark = !root.classList.contains('dark')
   setDark(dark)
   try { localStorage.setItem('mazen-inlay-theme', dark ? 'dark' : 'light') } catch { /* private browsing */ }
   if (menu.offsetWidth) menu.focus({ preventScroll: true })
-  repaint()
+  motion.repaint()
 }
 
-// Keep bookmarked links to the former night-sky carousel useful.
-function openNightLink() {
+// The collections index is a separate view. Hash links let the offline
+// export keep the same URLs and browser history as the hosted site.
+const home = $('#portfolio')
+const page = $('#collection-page')
+const indexLink = $('nav [href="#collections"]')
+const backToTop = $('footer a')
+const homeTitle = document.title
+let heading
+
+function route() {
+  const atIndex = location.hash === '#collections'
+  if (atIndex !== home.hidden) {
+    if ($('.viewer').open) $('.viewer').close()
+    if (!heading) heading = createCollections(page, openViewer)
+    setMenu(false)
+    home.hidden = atIndex
+    page.hidden = !atIndex
+    document.title = atIndex ? 'Collections — ' + homeTitle : homeTitle
+    backToTop.hash = atIndex ? 'collections' : 'home'
+    $('.topbar').classList.remove('away')
+    if (atIndex) {
+      indexLink.setAttribute('aria-current', 'page')
+      window.scrollTo({ top: 0, behavior: 'instant' })
+      heading.focus({ preventScroll: true })
+    } else {
+      indexLink.removeAttribute('aria-current')
+      motion.measure()
+      const target = document.getElementById(location.hash.slice(1))
+      if (history.state?.portfolioY != null) {
+        window.scrollTo({ top: history.state.portfolioY, behavior: 'instant' })
+      } else {
+        (target || document.body).scrollIntoView({ behavior: 'instant' })
+      }
+    }
+  }
+  // Earlier bookmarks linked directly to Night sky.
   if (location.hash === '#night' && !$('.viewer').open) {
-    $('nav [data-collection="Night sky"]').click()
+    openViewer(collections['Night sky'], 0, indexLink, true)
   }
 }
-window.addEventListener('hashchange', openNightLink)
+
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href="#collections"]')
+  if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+  if (home.hidden) {
+    event.preventDefault()
+    window.scrollTo({ top: 0 })
+    heading.focus({ preventScroll: true })
+  } else {
+    history.replaceState({ ...history.state, portfolioY: scrollY }, '')
+  }
+})
+window.addEventListener('hashchange', route)
 window.addEventListener('load', () => {
-  openNightLink()
+  route()
   if (location.hash === '#inlay' && performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
     $('#inlay').scrollIntoView({ behavior: 'instant' })
   }
