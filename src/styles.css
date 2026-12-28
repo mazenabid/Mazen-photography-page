@@ -305,6 +305,8 @@ h1 span { display: block; color: var(--contrast); }
 }
 .mosaic img { transition: transform .65s cubic-bezier(.24,.75,.25,1); }
 .mosaic button:first-child { grid-row: span 2; }
+[data-photo="wheelspin"] img { object-position: center 76%; }
+[data-photo="at-the-apex"] img { object-position: center 36%; }
 [data-photo="the-metro-entrance"] img { object-position: center 65%; }
 [data-photo="alberta-clouds"] img { object-position: 42% center; }
 [data-photo="underwater-theatre"] img { object-position: center 68%; }

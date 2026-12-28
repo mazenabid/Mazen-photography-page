@@ -1,6 +1,6 @@
 # Mazen Photography · Inlay
 
-Mazen’s [@mazzenph](https://www.instagram.com/mazzenph/) portfolio includes 71 photographs across Moez Street, Landscapes, Night sky, City life and Events. The site uses vanilla JavaScript and Vite.
+Mazen’s [@mazzenph](https://www.instagram.com/mazzenph/) portfolio includes 74 photographs across Moez Street, Landscapes, Night sky, City life, Formula 1 and Events. The site uses vanilla JavaScript and Vite.
 
 ## Run locally
 

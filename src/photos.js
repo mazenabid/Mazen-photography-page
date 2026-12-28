@@ -3,6 +3,7 @@
 export const photos = [
   { id: 'moez-ceiling', title: 'Ceiling of Stars', width: 1702, height: 2560, alt: 'A blue and gold rosette at the centre of a painted ceiling on Moez Street in Cairo' },
   { id: 'glacial-blue', title: 'Glacial Blue', width: 2560, height: 1702, alt: 'Evergreen treetops frame a turquoise lake beneath snowy cliffs disappearing into cloud' },
+  { id: 'wheelspin', title: 'Wheelspin', width: 1702, height: 2560, alt: 'A yellow stripe circles the blurred front tire of a black Formula 1 car passing a trackside fence' },
   { id: 'the-metro-entrance', title: 'The Metro Entrance', width: 1920, height: 2560, alt: 'Two figures stand in a pool of light beneath a metro sign in a dark monochrome scene' },
   { id: 'aurora-lake', title: 'Northern Lights', width: 2560, height: 1702, alt: 'Green and violet curtains of light stretch across a starry sky and reflect in dark water' },
   { id: 'moez-street', title: 'Twin Minarets', width: 1702, height: 2560, alt: 'Two pale minarets rise above pedestrians and wooden lattice balconies on Moez Street in Cairo' },
@@ -10,6 +11,7 @@ export const photos = [
   { id: 'grandstand', title: 'Grandstand', width: 1702, height: 2560, alt: 'A crowd dotted with orange fills the stands below a lattice of steel and storm clouds' },
   { id: 'underwater-theatre', title: 'Underwater Theatre', width: 2560, height: 1920, alt: 'Silhouetted visitors watch pink jellyfish float in a blue tank, one holding a glowing phone' },
   { id: 'after-the-rain', title: 'After the Rain', width: 2560, height: 1702, alt: 'A broken yellow line runs down a wet road between two walls of evergreen trees' },
+  { id: 'trackside', title: 'Trackside', width: 2560, height: 1440, alt: 'A turquoise Formula 1 car blurs past a spectator in a yellow cap behind the trackside fence' },
   { id: 'moez-gold', title: 'Gilded Wood', width: 2560, height: 1781, alt: 'Gold geometric patterns cover a dark wooden ceiling above arched windows on Moez Street in Cairo' },
   { id: 'aurora-horizon', title: 'Aurora over Water', width: 1702, height: 2560, alt: 'A band of vivid green light floats above a dark shoreline under violet sky' },
   { id: 'sheer-rock', title: 'Sheer Rock', width: 2560, height: 1702, alt: 'A sheer, sunlit rock face rises above a wisp of cloud against a black sky' },
@@ -21,6 +23,7 @@ export const photos = [
   { id: 'the-narrow-gorge', title: 'The Narrow Gorge', width: 2560, height: 1754, alt: 'Turquoise water spills through a narrow gap in dark rock below a forest' },
   { id: 'a-small-lookout', title: 'A Small Lookout', width: 2560, height: 1702, alt: 'A small striped animal perches on a rock flecked with orange lichen against snowy peaks' },
   { id: 'moez-mihrab', title: 'The Mihrab', width: 2560, height: 1702, alt: 'Hanging lamps frame a striped prayer niche and carved wooden pulpit on Moez Street in Cairo' },
+  { id: 'at-the-apex', title: 'At the Apex', width: 1702, height: 2560, alt: 'A red Formula 1 car hugs the striped inside edge of a bend, glimpsed through blurred leaves' },
   { id: 'milky-way', title: 'The Milky Way', width: 2560, height: 1702, alt: 'A faint band of the Milky Way cuts through a dense field of stars' },
   { id: 'through-the-pines', title: 'Through the Pines', width: 1702, height: 2560, alt: 'A tall white waterfall plunges down a rocky mountainside behind evergreen trees' },
   { id: 'moving-light', title: 'Moving Light', width: 2560, height: 1845, alt: 'A patch of sunlight brightens the forest across a rippled lake below a rocky summit' },
@@ -99,8 +102,11 @@ export const collections = {
     'harbour-view', 'blue-drift', 'through-the-window', 'dusk-over-the-rooftops', 'alpenglow',
     'a-break-in-the-sky', 'amber-clouds', 'under-the-clock', 'the-lookout-tower', 'across-the-river',
   ].map(findPhoto),
+  'Formula 1': [
+    'at-the-apex', 'grandstand', 'wheelspin', 'top-row', 'trackside',
+  ].map(findPhoto),
   'Events': [
-    'grandstand', 'lantern-light', 'top-row', 'the-speaker', 'on-the-steps',
+    'lantern-light', 'the-speaker', 'on-the-steps',
   ].map(findPhoto),
 }
 
