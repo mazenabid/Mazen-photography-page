@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mazzen Photography — Regina, Canada</title>
+  <meta name="description" content="Photography by Mazzen in Regina, Saskatchewan. Explore the Canadian Rockies, prairie night skies and car culture in Western Canada.">
+  <meta name="theme-color" content="#f5f5f7">
+  <link rel="icon" href="/rosette.svg" type="image/svg+xml">
+  <link rel="preload" href="/images/aurora-lake.jpg" as="image">
+  <link rel="stylesheet" href="/src/styles.css">
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body id="home">
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="instagram" viewBox="0 0 24 24">
+        <rect x="2.75" y="2.75" width="18.5" height="18.5" rx="5.3"/>
+        <circle cx="12" cy="12" r="4.5"/>
+        <circle fill="currentColor" stroke="none" cx="17.65" cy="6.4" r="1.2"/>
+      </symbol>
+      <symbol id="moon" viewBox="0 0 24 24">
+        <path d="M20.6 14a9 9 0 0 1-10.8-10.7A9 9 0 1 0 20.6 14Z" fill="currentColor" stroke="none"/>
+      </symbol>
+      <symbol id="sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.4 1.4m12.8 12.8 1.4 1.4m0-15.6-1.4 1.4M5.6 18.4l-1.4 1.4"/>
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17.5M14 5.5l6.5 6.5-6.5 6.5"/></symbol>
+      <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+      <symbol id="grid" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+      </symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+      <symbol id="menu" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="topbar">
+    <div class="wrap bar">
+      <a class="brand" href="#home"><svg viewBox="-16 -16 32 32" aria-hidden="true" class="sign"><path d="M10.25 6.58v3.67H-1.9" transform="rotate(0)"/><path d="M10.25 6.58v3.67H-1.9" transform="rotate(45)"/><path d="M10.25 6.58v3.67H-1.9" transform="rotate(90)"/><path d="M10.25 6.58v3.67H-1.9" transform="rotate(135)"/><path d="M10.25 6.58v3.67H-1.9" transform="rotate(180)"/><path d="M10.25 6.58v3.67H-1.9" transform="rotate(225)"/><path d="M10.25 6.58v3.67H-1.9" transform="rotate(270)"/><path d="M10.25 6.58v3.67H-1.9" transform="rotate(315)"/></svg>Mazzen <span>Photography</span></a>
+      <a class="book" href="#contact">Get in touch</a>
+      <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg><use href="#menu"/></svg></button>
+      <nav id="nav" aria-label="Main">
+        <a href="#work">Collections</a>
+        <a href="#inlay">Night sky</a>
+        <button class="open-set" data-collection="All" aria-haspopup="dialog">All photos</button>
+        <a href="#about">About</a>
+        <a class="instagram" href="https://www.instagram.com/mazzenph/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @mazzenph">
+          <svg><use href="#instagram"/></svg><span>Instagram</span>
+        </a>
+        <button class="theme" aria-label="Dark mode">
+          <svg><use href="#moon"/></svg><span>Dark mode</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="opening" aria-label="Featured photography">
+      <div class="stage">
+        <div class="wrap lead">
+          <div class="intro">
+            <p class="eyebrow">Photographer · Regina, Canada</p>
+            <h1>Mazzen <span>Photography</span></h1>
+            <p class="description">Landscapes, night skies, and car culture across Western Canada.</p>
+            <a href="#work" class="explore">Explore my work <svg><use href="#down"/></svg></a>
+          </div>
+          <div class="reel-anchor"></div>
+        </div>
+        <div class="reel" role="group" aria-label="Featured photographs" aria-roledescription="carousel"></div>
+        <div class="deck-control glass">
+          <button class="prev" aria-label="Previous photograph"><svg><use href="#chevron"/></svg></button>
+          <button class="current" aria-live="polite" aria-haspopup="dialog"></button>
+          <button class="next" aria-label="Next photograph"><svg><use href="#chevron"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="wrap work" aria-labelledby="work-title">
+      <h2 id="work-title" class="rule">Selected work</h2>
+      <div class="collections">
+        <article class="collection" data-collection="Landscapes">
+          <p class="eyebrow">Western Canada</p>
+          <h3>Landscapes</h3>
+          <div class="mosaic"></div>
+          <button class="pill open-set" aria-haspopup="dialog">View landscapes <svg><use href="#chevron"/></svg></button>
+        </article>
+        <article class="collection" data-collection="Automotive">
+          <p class="eyebrow">Regina, Saskatchewan</p>
+          <h3>Automotive</h3>
+          <div class="mosaic"></div>
+          <button class="pill open-set" aria-haspopup="dialog">View automotive <svg><use href="#chevron"/></svg></button>
+        </article>
+      </div>
+    </section>
+
+    <section class="night" id="night" aria-labelledby="night-title">
+      <div id="inlay" aria-hidden="true"></div>
+      <div class="night-stage">
+        <div class="inlay" aria-hidden="true"></div>
+        <div class="wrap night-head">
+          <div>
+            <p class="eyebrow">After dark</p>
+            <h2 id="night-title">Night sky</h2>
+          </div>
+          <button class="pill open-set" data-collection="Night sky" aria-haspopup="dialog">View night sky <svg><use href="#chevron"/></svg></button>
+        </div>
+        <div class="film" role="group" aria-label="Night sky photographs"></div>
+        <div class="night-controls">
+          <button class="prev round" aria-label="Previous night photograph"><svg><use href="#chevron"/></svg></button>
+          <button class="current" aria-live="polite" aria-haspopup="dialog"></button>
+          <button class="next round" aria-label="Next night photograph"><svg><use href="#chevron"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="about wrap" id="about" aria-labelledby="about-title">
+      <div class="bio">
+        <p class="eyebrow">About</p>
+        <h2 id="about-title">I’m Mazzen.</h2>
+        <p>I’m a photographer based in Regina, Saskatchewan. Here you’ll find the car meets in my city, the peaks of the Canadian Rockies, and the northern lights reflected in still water.</p>
+        <button class="pill open-set" data-collection="All" aria-haspopup="dialog"><svg><use href="#grid"/></svg> All photographs</button>
+      </div>
+      <button class="particle-photo" aria-label="View Canadian Rockies" aria-haspopup="dialog">
+        <img alt="A snow-covered peak emerging from the clouds in Alberta" width="1072" height="561">
+        <canvas aria-hidden="true"></canvas>
+      </button>
+    </section>
+    <section id="contact" class="contact wrap" aria-labelledby="contact-title">
+      <div class="rule">Contact</div>
+      <h2 id="contact-title">Get in touch.</h2>
+      <p>For bookings and collaborations, message me on Instagram.</p>
+      <a class="pill primary" href="https://ig.me/m/mazzenph" target="_blank" rel="noopener noreferrer">
+        <svg><use href="#instagram"/></svg> Message @mazzenph
+      </a>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>© <span id="year"></span> Mazzen Photography</span>
+    <a href="#home">Back to top <svg><use href="#down"/></svg></a>
+  </footer>
+  <dialog class="viewer" aria-label="Photo viewer">
+    <div class="view-header">
+      <button class="round browse" aria-label="Browse all photographs"><svg><use href="#grid"/></svg></button>
+      <span class="view-index"></span>
+      <button class="round dismiss" aria-label="Close viewer" autofocus><svg><use href="#close"/></svg></button>
+    </div>
+    <div class="view-stage">
+      <button class="prev round" aria-label="Previous photo"><svg><use href="#chevron"/></svg></button>
+      <figure>
+        <img alt="">
+        <figcaption aria-live="polite"></figcaption>
+      </figure>
+      <button class="next round" aria-label="Next photo"><svg><use href="#chevron"/></svg></button>
+    </div>
+    <div class="index" hidden>
+      <div class="filters" role="group" aria-label="Filter photographs"></div>
+      <div class="thumbnails"></div>
+    </div>
+  </dialog>
+</body>
+</html>
