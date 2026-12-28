@@ -2,14 +2,15 @@
   "name": "portfolio",
   "version": "1.0.0",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "node scripts/derivatives.mjs && vite",
+    "build": "node scripts/derivatives.mjs && vite build",
     "preview": "vite preview",
     "offline": "npm run build && node scripts/offline.mjs"
   },
   "type": "module",
   "private": true,
   "devDependencies": {
+    "sharp": "^0.35.6",
     "vite": "^8.4.6"
   },
   "dependencies": {

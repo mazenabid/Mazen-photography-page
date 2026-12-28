@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Mazzen Photography — Regina, Canada</title>
-  <meta name="description" content="Photography by Mazzen in Regina, Saskatchewan. Explore the Canadian Rockies, prairie night skies and car culture in Western Canada.">
+  <title>Mazen Photography — Regina, Canada</title>
+  <meta name="description" content="Photography by Mazen in Regina, Saskatchewan. From the northern lights over Canada to the architecture of Moez Street in Cairo.">
   <meta name="theme-color" content="#f5f5f7">
   <link rel="icon" href="/rosette.svg" type="image/svg+xml">
-  <link rel="preload" href="/images/aurora-lake.jpg" as="image">
+  <link rel="preload" href="/previews/aurora-lake.webp" as="image" type="image/webp">
   <link rel="stylesheet" href="/src/styles.css">
   <script type="module" src="/src/main.js"></script>
 </head>
@@ -39,12 +39,13 @@
 
   <header class="topbar">
     <div class="wrap bar">
-      <a class="brand" href="#home"><svg viewBox="-16 -16 32 32" aria-hidden="true" class="sign"><path d="M10.25 6.58v3.67H-1.9" transform="rotate(0)"/><path d="M10.25 6.58v3.67H-1.9" transform="rotate(45)"/><path d="M10.25 6.58v3.67H-1.9" transform="rotate(90)"/><path d="M10.25 6.58v3.67H-1.9" transform="rotate(135)"/><path d="M10.25 6.58v3.67H-1.9" transform="rotate(180)"/><path d="M10.25 6.58v3.67H-1.9" transform="rotate(225)"/><path d="M10.25 6.58v3.67H-1.9" transform="rotate(270)"/><path d="M10.25 6.58v3.67H-1.9" transform="rotate(315)"/></svg>Mazzen <span>Photography</span></a>
+      <a class="brand" href="#home"><svg viewBox="-16 -16 32 32" aria-hidden="true" class="sign"><path d="M10.25 6.58v3.67H-1.9" transform="rotate(0)"/><path d="M10.25 6.58v3.67H-1.9" transform="rotate(45)"/><path d="M10.25 6.58v3.67H-1.9" transform="rotate(90)"/><path d="M10.25 6.58v3.67H-1.9" transform="rotate(135)"/><path d="M10.25 6.58v3.67H-1.9" transform="rotate(180)"/><path d="M10.25 6.58v3.67H-1.9" transform="rotate(225)"/><path d="M10.25 6.58v3.67H-1.9" transform="rotate(270)"/><path d="M10.25 6.58v3.67H-1.9" transform="rotate(315)"/></svg>Mazen <span>Photography</span></a>
       <a class="book" href="#contact">Get in touch</a>
       <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg><use href="#menu"/></svg></button>
       <nav id="nav" aria-label="Main">
         <a href="#work">Collections</a>
-        <a href="#inlay">Night sky</a>
+        <a href="#inlay">Moez Street</a>
+        <button class="open-set" data-collection="Night sky" aria-haspopup="dialog">Night sky</button>
         <button class="open-set" data-collection="All" aria-haspopup="dialog">All photos</button>
         <a href="#about">About</a>
         <a class="instagram" href="https://www.instagram.com/mazzenph/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @mazzenph">
@@ -63,8 +64,8 @@
         <div class="wrap lead">
           <div class="intro">
             <p class="eyebrow">Photographer · Regina, Canada</p>
-            <h1>Mazzen <span>Photography</span></h1>
-            <p class="description">Landscapes, night skies, and car culture across Western Canada.</p>
+            <h1>Mazen <span>Photography</span></h1>
+            <p class="description">From the northern lights in Canada to the streets of Cairo.</p>
             <a href="#work" class="explore">Explore my work <svg><use href="#down"/></svg></a>
           </div>
           <div class="reel-anchor"></div>
@@ -82,36 +83,36 @@
       <h2 id="work-title" class="rule">Selected work</h2>
       <div class="collections">
         <article class="collection" data-collection="Landscapes">
-          <p class="eyebrow">Western Canada</p>
+          <p class="eyebrow">Across Canada</p>
           <h3>Landscapes</h3>
           <div class="mosaic"></div>
           <button class="pill open-set" aria-haspopup="dialog">View landscapes <svg><use href="#chevron"/></svg></button>
         </article>
-        <article class="collection" data-collection="Automotive">
-          <p class="eyebrow">Regina, Saskatchewan</p>
-          <h3>Automotive</h3>
+        <article class="collection" data-collection="City life">
+          <p class="eyebrow">Street photography</p>
+          <h3>City life</h3>
           <div class="mosaic"></div>
-          <button class="pill open-set" aria-haspopup="dialog">View automotive <svg><use href="#chevron"/></svg></button>
+          <button class="pill open-set" aria-haspopup="dialog">View city life <svg><use href="#chevron"/></svg></button>
         </article>
       </div>
     </section>
 
-    <section class="night" id="night" aria-labelledby="night-title">
+    <section class="moez" id="moez" aria-labelledby="moez-title">
       <div id="inlay" aria-hidden="true"></div>
-      <div class="night-stage">
+      <div class="moez-stage">
         <div class="inlay" aria-hidden="true"></div>
-        <div class="wrap night-head">
+        <div class="wrap moez-head">
           <div>
-            <p class="eyebrow">After dark</p>
-            <h2 id="night-title">Night sky</h2>
+            <p class="eyebrow">Cairo, Egypt</p>
+            <h2 id="moez-title">Moez Street</h2>
           </div>
-          <button class="pill open-set" data-collection="Night sky" aria-haspopup="dialog">View night sky <svg><use href="#chevron"/></svg></button>
+          <button class="pill open-set" data-collection="Moez Street" aria-haspopup="dialog">View Moez Street <svg><use href="#chevron"/></svg></button>
         </div>
-        <div class="film" role="group" aria-label="Night sky photographs"></div>
-        <div class="night-controls">
-          <button class="prev round" aria-label="Previous night photograph"><svg><use href="#chevron"/></svg></button>
+        <div class="film" role="group" aria-label="Moez Street photographs" aria-roledescription="carousel"></div>
+        <div class="moez-controls">
+          <button class="prev round" aria-label="Previous Moez Street photograph"><svg><use href="#chevron"/></svg></button>
           <button class="current" aria-live="polite" aria-haspopup="dialog"></button>
-          <button class="next round" aria-label="Next night photograph"><svg><use href="#chevron"/></svg></button>
+          <button class="next round" aria-label="Next Moez Street photograph"><svg><use href="#chevron"/></svg></button>
         </div>
       </div>
     </section>
@@ -119,8 +120,8 @@
     <section class="about wrap" id="about" aria-labelledby="about-title">
       <div class="bio">
         <p class="eyebrow">About</p>
-        <h2 id="about-title">I’m Mazzen.</h2>
-        <p>I’m a photographer based in Regina, Saskatchewan. Here you’ll find the car meets in my city, the peaks of the Canadian Rockies, and the northern lights reflected in still water.</p>
+        <h2 id="about-title">I’m Mazen.</h2>
+        <p>I’m a photographer based in Regina, Saskatchewan. I photograph the northern lights over prairie lakes, the peaks of the Rockies and the small moments that catch my eye on a busy street.</p>
         <button class="pill open-set" data-collection="All" aria-haspopup="dialog"><svg><use href="#grid"/></svg> All photographs</button>
       </div>
       <button class="particle-photo" aria-label="View Canadian Rockies" aria-haspopup="dialog">
@@ -138,7 +139,7 @@
     </section>
   </main>
   <footer class="wrap">
-    <span>© <span id="year"></span> Mazzen Photography</span>
+    <span>© <span id="year"></span> Mazen Photography</span>
     <a href="#home">Back to top <svg><use href="#down"/></svg></a>
   </footer>
   <dialog class="viewer" aria-label="Photo viewer">

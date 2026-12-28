@@ -1,4 +1,4 @@
-import { featured, collections, imageSource } from './photos.js'
+import { featured, moezReel, previewSource, imageSource } from './photos.js'
 import { createInlay, cutout } from './inlay.js'
 import { createParticles } from './particles.js'
 
@@ -44,7 +44,9 @@ function photoWheel(holder, photos, openViewer, paint, repeat = false) {
     button.setAttribute('aria-haspopup', 'dialog')
     const img = new Image()
     img.alt = photo.alt
-    img.src = imageSource(photo)
+    if (repeat) img.loading = 'lazy'
+    // Only the ceiling fills the screen on the default scroll path.
+    img.src = photo.id === 'moez-ceiling' ? imageSource(photo) : previewSource(photo)
     button.append(img)
     button.onclick = () => pick(i)
     button.onmousedown = e => {
@@ -138,11 +140,11 @@ export function startMotion(openViewer) {
   const explore = intro.querySelector('.explore')
   const control = $('.deck-control')
   const bar = $('.topbar')
-  const night = $('.night')
-  const nightStage = $('.night-stage')
+  const moez = $('.moez')
+  const moezStage = $('.moez-stage')
   const film = $('.film')
-  const head = $('.night-head')
-  const controls = $('.night-controls')
+  const head = $('.moez-head')
+  const controls = $('.moez-controls')
   const about = $('.about')
   const bio = $('.bio')
   const mountain = $('.particle-photo img')
@@ -154,8 +156,22 @@ export function startMotion(openViewer) {
     if (!raf) raf = requestAnimationFrame(render)
   }
   const rolodex = photoWheel(reel, featured, openViewer, schedule)
-  const sky = collections['Night sky']
-  const rail = photoWheel(film, [sky[1], sky[0], ...sky.slice(2)], openViewer, schedule, true)
+  const rail = photoWheel(film, moezReel, openViewer, schedule, true)
+  // Lock the photographed centre of each rosette to the same point as the
+  // vector aperture. The cover dimensions change as the star opens up.
+  const centres = {
+    'moez-ceiling': { x: 51.65, y: 48.55, base: 1.08, scale: 1.515 },
+    'moez-gold': { x: 49.5, y: 39.3, base: 1.31, scale: 1.42 },
+  }
+  const medallions = rail.buttons.flatMap((card, i) => {
+    const centre = centres[card.dataset.photo]
+    if (!centre) return []
+    const photo = moezReel[i % moezReel.length]
+    const img = card.querySelector('img')
+    img.classList.add('medallion')
+    img.style.translate = `-${centre.x}% -${centre.y}%`
+    return [{ img, ratio: photo.width / photo.height, base: centre.base, scale: centre.scale }]
+  })
   const drawInlay = createInlay($('.inlay'))
 
   function measure() {
@@ -171,16 +187,16 @@ export function startMotion(openViewer) {
       })
     }
     const filmBox = film.getBoundingClientRect()
-    const skyBox = nightStage.getBoundingClientRect()
+    const moezBox = moezStage.getBoundingClientRect()
     geometry = {
       mobile: getComputedStyle($('.lead')).display === 'flex',
       width: stageBox.width, height: stageBox.height,
       origin: { x: box.x + box.width / 2, y: box.y - stageBox.y + box.height / 2, width: box.width, height: box.height },
       travel: gallery.top + scrollY,
       destinations,
-      skyStart: night.getBoundingClientRect().top + scrollY,
-      skyTravel: night.offsetHeight - nightStage.offsetHeight,
-      filmY: filmBox.top - skyBox.top + filmBox.height / 2,
+      moezStart: moez.getBoundingClientRect().top + scrollY,
+      moezTravel: moez.offsetHeight - moezStage.offsetHeight,
+      filmY: filmBox.top - moezBox.top + filmBox.height / 2,
       side: filmBox.height,
       controlY: controls.offsetTop + controls.offsetHeight/2,
       aboutStart: about.getBoundingClientRect().top + scrollY,
@@ -264,11 +280,11 @@ export function startMotion(openViewer) {
     }
   }
 
-  function showNight(y, amount, reduced) {
-    const { skyStart, skyTravel, height, width, side, filmY, controlY } = geometry
-    const entered = y - skyStart
-    if (entered < -height || entered > skyTravel + height) return
-    const p = reduced ? .63 : clamp(entered / skyTravel)
+  function showMoez(y, amount, reduced) {
+    const { moezStart, moezTravel, height, width, side, filmY, controlY } = geometry
+    const entered = y - moezStart
+    if (entered < -height || entered > moezTravel + height) return
+    const p = reduced ? .63 : clamp(entered / moezTravel)
     const gather = ease(.108,.398,p)
     const round = ease(.12,.277,p)
     const zoom = ease(.71,.998,p)
@@ -287,6 +303,13 @@ export function startMotion(openViewer) {
     const strokeRadius = radius*1.073
     const imageW = Math.max(mix(aperture,width,zoom), Math.min(width, frame))
     const imageH = Math.max(mix(aperture,height,zoom), Math.min(height, frame))
+    for (const { img, ratio, base, scale } of medallions) {
+      // Move in as the lines lock, then let the wider scene return on exit.
+      const magnification = mix(base, scale, gather * (1 - .8 * zoom))
+      const w = Math.max(imageW, imageH * ratio) * magnification
+      img.style.width = w + 'px'
+      img.style.height = w / ratio + 'px'
+    }
     const focus = enter*(1-ease(.04,.226,p))
     rail.update(p >= .091 ? 1 : 0, amount, reduced)
     setFocus(head,focus,-25)
@@ -294,7 +317,7 @@ export function startMotion(openViewer) {
     setFocus(controls,caption,22)
     controls.inert = caption < .32
     controls.style.transform = 'translateY(' + ((targetY-controlY)*gather+(1-caption)*26) + 'px)'
-    nightStage.classList.toggle('focused',p>.16)
+    moezStage.classList.toggle('focused',p>.16)
     drawInlay(p,strokeRadius,cy,width,height,film.querySelector('[data-active] img'))
     const iris = p >= .275 ? cutout(radius,imageW,imageH,p) : ''
     for(const [i,card] of rail.buttons.entries()){
@@ -340,7 +363,7 @@ export function startMotion(openViewer) {
     }
     // Native anchor scrolling can land a fraction of a pixel above the target.
     unfold(reduced ? 0 : y >= g.travel - 1 ? 1 : clamp(y/g.travel), amount)
-    showNight(y, amount, reduced)
+    showMoez(y, amount, reduced)
     const aboutProgress = reduced ? 1 : ease(-.89, -.1, (y - g.aboutStart) / g.height)
     setFocus(bio, aboutProgress, 50)
     const contactEnd = Math.min(g.contactStart - .47*g.height, g.bottom - 1)
@@ -358,9 +381,9 @@ export function startMotion(openViewer) {
       work.scrollIntoView({ behavior: 'instant' })
     }
   })
-  night.addEventListener('focusin', e => {
-    if (e.target.matches(':focus-visible') && scrollY < geometry.skyStart - geometry.height * .28) {
-      night.scrollIntoView({ behavior: 'instant' })
+  moez.addEventListener('focusin', e => {
+    if (e.target.matches(':focus-visible') && scrollY < geometry.moezStart - geometry.height * .28) {
+      moez.scrollIntoView({ behavior: 'instant' })
     }
   })
   addEventListener('keydown', e => {
@@ -368,7 +391,7 @@ export function startMotion(openViewer) {
     if (!['ArrowRight','ArrowLeft'].includes(e.key)) return
     const step = e.key === 'ArrowRight' ? 1 : -1
     if (scrollY < (motionOff.matches ? geometry.height*.6 : geometry.travel*.55)) rolodex.choose(step)
-    else if (scrollY > geometry.skyStart - geometry.height*.48 && scrollY < geometry.skyStart + geometry.skyTravel + geometry.height*.4) rail.choose(step)
+    else if (scrollY > geometry.moezStart - geometry.height*.48 && scrollY < geometry.moezStart + geometry.moezTravel + geometry.height*.4) rail.choose(step)
     else return
     e.preventDefault()
   })

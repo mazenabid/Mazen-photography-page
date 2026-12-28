@@ -8,9 +8,10 @@
  */
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { extname, join, resolve } from 'node:path'
+import { photos as catalog } from '../src/photos.js'
 
 const dist = resolve(import.meta.dirname, '../dist')
-const output = resolve(import.meta.dirname, '../../Mazzen-Inlay.html')
+const output = resolve(import.meta.dirname, '../../Mazen-Inlay.html')
 const read = path => readFileSync(join(dist, path), 'utf8')
 const mime = {
   '.jpg': 'image/jpeg',
@@ -28,11 +29,13 @@ function dataUri(path) {
   return `data:${type};base64,${bytes.toString('base64')}`
 }
 
-const photos = Object.fromEntries(
-  readdirSync(join(dist, 'images'))
-    .filter(file => file.endsWith('.jpg'))
-    .map(file => [file.slice(0, -4), dataUri('images/' + file)]),
+// The portable file uses the 1440px versions in the viewer. Keeping a
+// separate thumbnail map avoids decoding every full frame in the grid.
+const inlineImages = folder => Object.fromEntries(
+  catalog.map(({ id }) => [id, dataUri(folder + '/' + id + '.webp')]),
 )
+const photos = inlineImages('previews')
+const thumbs = inlineImages('thumbs')
 
 // Only replace root-relative asset URLs, preserving SVG fragment references.
 function inlineStylesheet(path) {
@@ -62,8 +65,8 @@ html = html
 
 // Assign the dictionary before the application initializes. The replacement
 // callback keeps dollar signs in the generated JavaScript literal.
-const payload = JSON.stringify(photos).replaceAll('<', '\\u003c')
-const module = `<script type="module">\nwindow.portfolioPhotos = ${payload};\n${script}\n</script>`
+const serialize = map => JSON.stringify(map).replaceAll('<', '\\u003c')
+const module = `<script type="module">\nwindow.portfolioPhotos = ${serialize(photos)};\nwindow.portfolioThumbs = ${serialize(thumbs)};\n${script}\n</script>`
 html = html.replace('</body>', () => module + '\n</body>')
 
 const licenses = readdirSync(join(dist, 'licenses'))

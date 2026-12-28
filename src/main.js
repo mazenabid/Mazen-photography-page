@@ -1,4 +1,4 @@
-import { covers, collections, findPhoto, imageSource } from './photos.js'
+import { covers, collections, findPhoto, previewSource } from './photos.js'
 import { createViewer } from './viewer.js'
 import { startMotion } from './motion.js'
 
@@ -15,7 +15,7 @@ function setDark(value) {
   $('.theme span').textContent = label
   $('meta[name="theme-color"]').content = value ? '#09090b' : '#f5f5f7'
 }
-try { setDark(localStorage.getItem('mazzen-inlay-theme') === 'dark') } catch { setDark(false) }
+try { setDark(localStorage.getItem('mazen-inlay-theme') === 'dark') } catch { setDark(false) }
 
 const menu = $('.menu')
 const nav = $('#nav')
@@ -48,7 +48,8 @@ for (const group of document.querySelectorAll('.collection')) {
     thumb.setAttribute('aria-label', 'View ' + photo.title)
     thumb.setAttribute('aria-haspopup', 'dialog')
     const img = new Image()
-    img.src = imageSource(photo)
+    img.loading = 'lazy'
+    img.src = previewSource(photo)
     img.alt = photo.alt
     thumb.append(img)
     thumb.onclick = () => openViewer(collections[name], collections[name].indexOf(photo), thumb)
@@ -63,19 +64,28 @@ for (const button of document.querySelectorAll('.open-set')) {
   }
 }
 const mountain = $('.particle-photo')
-mountain.querySelector('img').src = imageSource(findPhoto('alberta-clouds'))
-mountain.onclick = () => openViewer(collections.Landscapes, 0, mountain)
+const peak = findPhoto('alberta-clouds')
+mountain.querySelector('img').src = previewSource(peak)
+mountain.onclick = () => openViewer(collections.Landscapes, collections.Landscapes.indexOf(peak), mountain)
 
 const repaint = startMotion(openViewer)
 $('.theme').onclick = () => {
   const dark = !root.classList.contains('dark')
   setDark(dark)
-  try { localStorage.setItem('mazzen-inlay-theme', dark ? 'dark' : 'light') } catch { /* private browsing */ }
+  try { localStorage.setItem('mazen-inlay-theme', dark ? 'dark' : 'light') } catch { /* private browsing */ }
   if (menu.offsetWidth) menu.focus({ preventScroll: true })
   repaint()
 }
 
+// Keep bookmarked links to the former night-sky carousel useful.
+function openNightLink() {
+  if (location.hash === '#night' && !$('.viewer').open) {
+    $('nav [data-collection="Night sky"]').click()
+  }
+}
+window.addEventListener('hashchange', openNightLink)
 window.addEventListener('load', () => {
+  openNightLink()
   if (location.hash === '#inlay' && performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
     $('#inlay').scrollIntoView({ behavior: 'instant' })
   }

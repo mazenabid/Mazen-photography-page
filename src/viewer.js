@@ -1,4 +1,4 @@
-import { collections, imageSource } from './photos.js'
+import { collections, imageSource, thumbnailSource } from './photos.js'
 import './viewer.css'
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -34,7 +34,8 @@ export function createViewer() {
   const viewer = document.querySelector('.viewer')
   const find = selector => viewer.querySelector(selector)
   const stage = find('.view-stage')
-  const image = find('figure img')
+  const figure = find('figure')
+  const caption = find('figcaption')
   const browse = find('.browse')
   const dismiss = find('.dismiss')
   const indexPanel = find('.index')
@@ -42,38 +43,62 @@ export function createViewer() {
   const thumbnails = find('.thumbnails')
   const count = find('.view-index')
   let selection, current, opener
+  let category, gridScroll, gridFocus
 
   function displayPhoto(position, origin = null, direction = 0) {
+    if (!indexPanel.hidden) gridScroll = thumbnails.scrollTop
     current = (position + selection.length) % selection.length
     const photo = selection[current]
     stage.hidden = false
     indexPanel.hidden = true
     browse.hidden = false
-    browse.setAttribute('aria-label', 'Browse all photographs')
+    browse.setAttribute('aria-label', 'Browse photographs')
     browse.querySelector('use').setAttribute('href', '#grid')
     count.textContent = `${current + 1} / ${selection.length}`
-    image.width = photo.width
-    image.height = photo.height
+    // A new element prevents the browser from retaining the previous frame
+    // under a new caption while a large photograph loads.
+    const image = new Image(photo.width, photo.height)
     image.alt = photo.alt
+    image.fetchPriority = 'high'
+    image.hidden = true
+    figure.querySelector('img').replaceWith(image)
+    figure.setAttribute('aria-busy', 'true')
+    caption.textContent = photo.title
+    image.onload = () => {
+      if (!image.isConnected || stage.hidden || !viewer.open) return
+      image.hidden = false
+      figure.removeAttribute('aria-busy')
+      reveal(image, origin, direction)
+    }
+    image.onerror = () => {
+      if (!image.isConnected) return
+      figure.removeAttribute('aria-busy')
+      caption.textContent = 'Unable to load ' + photo.title
+    }
     image.src = imageSource(photo)
-    find('figcaption').textContent = photo.title
-    reveal(image, origin, direction)
   }
 
-  function filterPhotos(category) {
+  function filterPhotos(name) {
+    category = name
+    gridFocus = null
+    gridScroll = 0
     const photos = collections[category]
     for (const filter of filters.children) {
       filter.setAttribute('aria-pressed', String(filter.textContent === category))
     }
     thumbnails.replaceChildren(...photos.map((photo, position) => {
       const button = document.createElement('button')
+      button.dataset.photo = photo.id
       const thumb = new Image(photo.width, photo.height)
       thumb.alt = photo.alt
-      thumb.src = imageSource(photo)
+      thumb.loading = 'lazy'
+      thumb.decoding = 'async'
+      thumb.src = thumbnailSource(photo)
       button.setAttribute('aria-label', 'View ' + photo.title)
       button.append(thumb)
       button.onclick = () => {
         selection = photos
+        gridFocus = button
         displayPhoto(position, thumb.getBoundingClientRect())
         browse.focus({ preventScroll: true })
       }
@@ -82,38 +107,72 @@ export function createViewer() {
     thumbnails.scrollTop = 0
   }
 
-  function displayIndex(category, canReturn) {
+  function displayIndex(canReturn) {
     stage.hidden = true
     indexPanel.hidden = false
     browse.hidden = !canReturn
     browse.setAttribute('aria-label', 'Return to photograph')
     browse.querySelector('use').setAttribute('href', '#chevron')
     count.textContent = 'Photographs'
-    filterPhotos(category)
+    // Keep the existing thumbnail nodes when returning from a photograph.
+    if (!thumbnails.childElementCount) filterPhotos(category)
+    thumbnails.scrollTop = gridScroll
+    const target = gridFocus || filters.querySelector('[aria-pressed="true"]')
+    target.focus({ preventScroll: true })
   }
 
   for (const category of Object.keys(collections)) {
     const button = document.createElement('button')
     button.textContent = category
-    button.onclick = () => filterPhotos(category)
+    button.onclick = () => {
+      if (button.getAttribute('aria-pressed') !== 'true') filterPhotos(category)
+    }
     filters.append(button)
   }
 
   const step = direction => displayPhoto(current + direction, null, direction)
   find('.prev').onclick = () => step(-1)
   find('.next').onclick = () => step(1)
-  browse.onclick = () => indexPanel.hidden ? displayIndex('All', true) : displayPhoto(current)
+  browse.onclick = () => {
+    if (indexPanel.hidden) {
+      displayIndex(true)
+    } else {
+      gridFocus = null
+      displayPhoto(current)
+    }
+  }
   dismiss.onclick = () => viewer.close()
   viewer.addEventListener('click', event => {
     if (event.target.matches('.viewer, .view-header, .view-stage, figure')) viewer.close()
   })
   viewer.addEventListener('close', () => {
+    thumbnails.replaceChildren()
+    gridFocus = null
     if (opener?.isConnected) opener.focus({ preventScroll: true })
     opener = null
   })
   // The native dialog handles Escape, focus trapping and background inertness.
   viewer.addEventListener('keydown', event => {
-    if (stage.hidden || event.altKey || event.metaKey || event.ctrlKey) return
+    if (event.altKey || event.metaKey || event.ctrlKey) return
+    if (stage.hidden) {
+      const group = event.target.parentElement
+      if (group !== filters && group !== thumbnails) return
+      const items = Array.from(group.children)
+      const index = items.indexOf(event.target)
+      const columns = group === thumbnails
+        ? getComputedStyle(thumbnails).gridTemplateColumns.split(' ').length : 1
+      const next = {
+        ArrowLeft: index - 1, ArrowRight: index + 1,
+        ArrowUp: index - columns, ArrowDown: index + columns,
+        Home: 0, End: items.length - 1,
+      }[event.key]
+      if (next === undefined) return
+      event.preventDefault()
+      const target = items[Math.max(0, Math.min(items.length - 1, next))]
+      target.focus({ preventScroll: true })
+      target.scrollIntoView({ block: 'nearest', behavior: 'instant' })
+      return
+    }
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
     event.preventDefault()
     event.stopPropagation()
@@ -140,14 +199,14 @@ export function createViewer() {
     const thumb = trigger?.matches('img') ? trigger : trigger?.querySelector('img')
     const origin = thumb?.getBoundingClientRect()
     selection = photos
+    const ids = new Set(photos.map(photo => photo.id))
+    category = Object.keys(collections).find(key => {
+      const group = collections[key]
+      return group.length === ids.size && group.every(photo => ids.has(photo.id))
+    }) || 'All'
     viewer.showModal()
     if (showIndex) {
-      const ids = new Set(photos.map(photo => photo.id))
-      const category = Object.keys(collections).find(key => {
-        const group = collections[key]
-        return group.length === ids.size && group.every(photo => ids.has(photo.id))
-      })
-      displayIndex(category || 'All', false)
+      displayIndex(false)
     } else {
       displayPhoto(index, origin)
     }

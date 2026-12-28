@@ -1,3 +1,7 @@
 node_modules/
 dist/
 .DS_Store
+
+# Regenerated from public/images by the dev and build scripts
+public/thumbs/
+public/previews/

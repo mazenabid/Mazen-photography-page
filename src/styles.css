@@ -305,12 +305,21 @@ h1 span { display: block; color: var(--contrast); }
 }
 .mosaic img { transition: transform .65s cubic-bezier(.24,.75,.25,1); }
 .mosaic button:first-child { grid-row: span 2; }
-[data-photo="regina-35"] img { object-position: 34% 50%; }
+[data-photo="the-metro-entrance"] img { object-position: center 65%; }
 [data-photo="alberta-clouds"] img { object-position: 42% center; }
-[data-photo="regina-pink"] img { object-position: 44% 60%; }
+[data-photo="underwater-theatre"] img { object-position: center 68%; }
+[data-photo="moez-street"] img { object-position: center 7%; }
+.thumbnails [data-photo="moez-street"] img { object-position: center 1%; }
+[data-photo="moez-mihrab"] img { object-position: 37% center; }
+.film .frame .medallion {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: none;
+}
 
-.night { position: relative; height: calc(var(--vh) + 184svh); margin-top: min(9vw, 116px); }
-.night-stage {
+.moez { position: relative; height: calc(var(--vh) + 184svh); margin-top: min(9vw, 116px); }
+.moez-stage {
   position: sticky;
   height: var(--vh);
   top: 0;
@@ -320,8 +329,8 @@ h1 span { display: block; color: var(--contrast); }
   justify-content: center;
   gap: clamp(24px, 6svh, 80px);
 }
-.night-head { display: flex; align-items: end; justify-content: space-between; flex-shrink: 0; }
-.night-head h2 { margin-top: 12px; font-size: clamp(46px, 4.8vw, 62px); }
+.moez-head { display: flex; align-items: end; justify-content: space-between; flex-shrink: 0; }
+.moez-head h2 { margin-top: 12px; font-size: clamp(46px, 4.8vw, 62px); }
 .film {
   position: relative;
   height: min(46svh, 30vw, 432px);
@@ -330,7 +339,7 @@ h1 span { display: block; color: var(--contrast); }
   user-select: none;
 }
 .film .frame { border-radius: 24%; }
-.night-controls { display: flex; align-items: center; gap: 12px; justify-content: center; }
+.moez-controls { display: flex; align-items: center; gap: 12px; justify-content: center; }
 
 .about {
   display: grid;
@@ -456,10 +465,10 @@ footer a { min-height: 44px; display: inline-flex; align-items: center; gap: 6px
   .collection { border-radius: 25px; padding: clamp(20px, 5vw, 32px); }
   .mosaic { margin-block: 22px 18px; aspect-ratio: 1.17; gap: 6px; }
   .mosaic button { border-radius: 13px; }
-  .night { margin-top: 0; }
+  .moez { margin-top: 0; }
   .film { height: min(67vw, 43svh, 390px); }
-  .night-head { align-items: flex-start; flex-direction: column; gap: 18px; }
-  .night-head h2 { margin-top: 5px; font-size: 43px; }
+  .moez-head { align-items: flex-start; flex-direction: column; gap: 18px; }
+  .moez-head h2 { margin-top: 5px; font-size: 43px; }
   .about { grid-template-columns: 1fr; gap: 45px; padding: 7svh 0 11svh; }
   .about h2 { margin: 14px 0 20px; }
   .about h2, .contact h2 { font-size: clamp(38px, 11vw, 55px); }
@@ -482,8 +491,8 @@ footer a { min-height: 44px; display: inline-flex; align-items: center; gap: 6px
   .explore { font-size: 14px; margin-top: 8px; }
   .deck-control { height: 38px; bottom: 12px; }
   .deck-control .current { font-size: 12px; min-width: 104px; }
-  .night-stage { gap: 4svh; }
-  .night-head h2 { margin-top: 6px; font-size: 37px; }
+  .moez-stage { gap: 4svh; }
+  .moez-head h2 { margin-top: 6px; font-size: 37px; }
   .film { height: 43svh; }
 }
 @media (min-width: 581px) and (max-width: 740px) and (orientation: landscape) {
@@ -497,7 +506,7 @@ footer a { min-height: 44px; display: inline-flex; align-items: center; gap: 6px
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
-  .opening, .night { height: var(--vh); }
+  .opening, .moez { height: var(--vh); }
   .work { margin-top: 0; }
 }
 .work.unfolding .mosaic button { opacity: 0; }
@@ -510,7 +519,7 @@ footer a { min-height: 44px; display: inline-flex; align-items: center; gap: 6px
   inset: 0;
   pointer-events: none;
   opacity: 0;
-  color: #4c5872;
+  color: #414967;
   mask-image: linear-gradient(transparent 5%, #0005 11%, black 22%, black 71%, #0002 89%, transparent 94%);
 }
 .inlay .aura {
@@ -539,10 +548,10 @@ footer a { min-height: 44px; display: inline-flex; align-items: center; gap: 6px
 .tracery .edge { stroke-width: var(--outline); }
 .tracery .silk { stroke: var(--paper); stroke-width: var(--band); }
 .tracery .thread { stroke-width: .84px; opacity: .83; }
-.dark .inlay { color: #e4ebff; }
+.dark .inlay { color: #ffe3ae; }
 .dark .inlay .aura { opacity: .4; }
-.night-stage.focused .frame { box-shadow: none; }
-.night-controls {
+.moez-stage.focused .frame { box-shadow: none; }
+.moez-controls {
   z-index: 20;
   align-self: center;
   gap: 0;
@@ -555,17 +564,18 @@ footer a { min-height: 44px; display: inline-flex; align-items: center; gap: 6px
   -webkit-backdrop-filter: saturate(180%) blur(24px);
   border: 1px solid #ffffff24;
 }
-.night-controls .current { min-width: 126px; font-size: 14px; font-weight: 555; min-height: 42px; }
-.night-controls .current:hover { color: var(--accent); }
-.night-controls .round { width: 40px; height: 40px; color: var(--contrast); }
-.night-controls .round:not(:hover) { background: transparent; }
-.night-controls svg { font-size: 17px; stroke-width: 2.1; }
+.moez-controls .current { min-width: 126px; font-size: 14px; font-weight: 555; min-height: 42px; }
+.moez-controls .current:hover { color: var(--accent); }
+.moez-controls .round { width: 40px; height: 40px; color: var(--contrast); }
+.moez-controls .round:not(:hover) { background: transparent; }
+.moez-controls svg { font-size: 17px; stroke-width: 2.1; }
 @media (min-width:581px) and (max-width:900px) and (orientation:landscape) {
-  nav { gap: 15px; margin-left: 15px; }
+  nav { gap: 12px; margin-left: 12px; }
   nav .theme { margin-left: -10px; }
 }
-@media (min-width:581px) and (max-width:650px) and (orientation:landscape) {
-  nav { gap: 10px; margin-left: 10px; }
+@media (min-width:581px) and (max-width:720px) and (orientation:landscape) {
+  nav { gap: 9px; margin-left: 9px; font-size: 12px; }
+  .brand span { display: none; }
   .bar { font-size: 12px; }
   .brand { font-size: 13px; }
 }
