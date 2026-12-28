@@ -116,8 +116,8 @@ svg {
 .brand span { color: var(--soft); font-weight: 500; }
 .book { color: var(--accent); font-weight: 600; }
 nav { margin-left: 30px; gap: 30px; color: var(--contrast); }
-nav .theme { margin-left: -18px; }
-nav button, nav .instagram { min-width: 30px; justify-content: center; }
+nav .behance, nav .theme { margin-left: -18px; }
+nav button, nav .instagram, nav .behance { min-width: 30px; justify-content: center; }
 nav svg { font-size: 20px; }
 nav .theme svg { font-size: 21px; }
 nav span, .bar .menu { display: none; }
@@ -507,6 +507,8 @@ footer a { min-height: 44px; display: inline-flex; align-items: center; gap: 6px
     display: none;
     right: 0;
     top: 60px;
+    max-height: calc(100svh - 76px);
+    overflow-y: auto;
     flex-direction: column;
     align-items: stretch;
     padding: 10px 20px;
@@ -517,7 +519,7 @@ footer a { min-height: 44px; display: inline-flex; align-items: center; gap: 6px
     font-size: 16px;
     background: color-mix(in srgb, var(--paper) 89%, transparent);
   }
-  nav a, nav .instagram, nav button, nav .theme { height: 49px; margin: 0; flex-direction: row-reverse; justify-content: space-between; }
+  nav a, nav .instagram, nav .behance, nav button, nav .theme { flex: none; height: 49px; margin: 0; flex-direction: row-reverse; justify-content: space-between; }
   nav > :not(:last-child) { border-bottom: 1px solid var(--line); }
   nav span { display: block; }
   nav.open { display: flex; animation: enter .28s ease; }
@@ -569,7 +571,7 @@ footer a { min-height: 44px; display: inline-flex; align-items: center; gap: 6px
   :root { --vh: max(100svh, 325px); --bar: 42px; }
   .brand { font-size: 14px; }
   nav { gap: 19px; margin-left: 19px; }
-  nav .theme { margin-left: -10px; }
+  nav .behance, nav .theme { margin-left: -10px; }
   .reel-anchor { width: min(42svh, 29vw); }
   .lead { padding-top: 10px; }
   h1 { font-size: min(6vw, 10svh); }
@@ -585,7 +587,7 @@ footer a { min-height: 44px; display: inline-flex; align-items: center; gap: 6px
   .bar { font-size: 13px; }
   .brand span { display: none; }
   nav { gap: 14px; margin-left: 14px; }
-  nav .theme { margin-left: -8px; }
+  nav .behance, nav .theme { margin-left: -8px; }
   h1 { font-size: min(6.45vw, 10svh); }
   .reel-anchor { width: min(42svh, 31vw); }
 }
@@ -665,7 +667,7 @@ footer a { min-height: 44px; display: inline-flex; align-items: center; gap: 6px
 .moez-controls svg { font-size: 17px; stroke-width: 2.1; }
 @media (min-width:581px) and (max-width:900px) and (orientation:landscape) {
   nav { gap: 12px; margin-left: 12px; }
-  nav .theme { margin-left: -10px; }
+  nav .behance, nav .theme { margin-left: -10px; }
 }
 @media (min-width:581px) and (max-width:720px) and (orientation:landscape) {
   nav { gap: 9px; margin-left: 9px; font-size: 12px; }

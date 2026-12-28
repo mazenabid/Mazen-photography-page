@@ -17,6 +17,14 @@
   gap: 10px;
 }
 .race-header h2 { font-size: clamp(44px, 5vw, 74px); }
+.race-project {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-block: 6px;
+}
+.race-project svg { transform: rotate(-45deg); }
+.race-project:is(:hover, :focus-visible) { color: var(--accent); }
 .race-scene { position: relative; cursor: zoom-in; }
 .race-scene img, .race-scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .race-still { object-fit: cover; object-position: 52% 39%; }
@@ -39,7 +47,7 @@
 }
 @media (max-width: 720px) and (orientation: portrait) {
   .race-stage { padding-top: max(calc(var(--bar) + 14px), 11svh); padding-bottom: 8svh; gap: 3.5svh; }
-  .race-header { align-items: flex-start; }
+  .race-header { align-items: flex-end; }
   .race-header .pill { min-height: 40px; font-size: 14px; padding-inline: 12px; }
   .race-header h2 { font-size: clamp(31px, 9vw, 43px); }
   .race-foot { flex-direction: column; gap: 14px; }
