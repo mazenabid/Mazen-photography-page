@@ -163,16 +163,32 @@
 
     <section class="aerial" id="from-above" aria-labelledby="aerial-title">
       <div class="aerial-stage">
-        <video muted playsinline preload="none" aria-hidden="true" poster="/films/from-above.webp" src="/films/scroll.mp4"></video>
+        <div class="aerial-shots" aria-hidden="true">
+          <video muted loop playsinline preload="none" poster="/films/from-above.webp" data-src="/films/shots/shore.mp4"></video>
+          <video muted loop playsinline preload="none" data-src="/films/shots/lake.mp4"></video>
+          <video muted loop playsinline preload="none" data-src="/films/shots/island.mp4"></video>
+          <video muted loop playsinline preload="none" data-src="/films/shots/canopy.mp4"></video>
+          <video muted loop playsinline preload="none" data-src="/films/shots/stadium.mp4"></video>
+          <video muted loop playsinline preload="none" data-src="/films/shots/dusk.mp4"></video>
+          <video muted loop playsinline preload="none" data-src="/films/shots/ridge.mp4"></video>
+        </div>
         <div class="aerial-copy wrap">
           <div>
             <p>Aerial film <span>·</span> 00:29</p>
             <h2 id="aerial-title">From Above</h2>
           </div>
-          <button class="pill" aria-haspopup="dialog">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4L20 12 6 20Z" fill="currentColor"/></svg>
-            Play film
-          </button>
+          <div class="aerial-actions">
+            <button class="aerial-toggle" aria-label="Pause background video">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path class="pause-icon" d="M8 5v14M16 5v14" stroke-width="4" stroke-linecap="butt"/>
+                <path class="play-icon" d="M6 4L20 12 6 20Z" fill="currentColor"/>
+              </svg>
+            </button>
+            <button class="pill" aria-haspopup="dialog">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4L20 12 6 20Z" fill="currentColor"/></svg>
+              Play film
+            </button>
+          </div>
           <div class="aerial-progress" aria-hidden="true"></div>
         </div>
       </div>
@@ -256,7 +272,7 @@
   </dialog>
   <dialog class="cinema" aria-label="From Above">
     <button class="round" aria-label="Close film" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
-    <video controls playsinline muted aria-label="From Above, a silent aerial film" aria-describedby="film-description"></video>
+    <video data-src="/films/from-above.mp4" controls playsinline muted aria-label="From Above, a silent aerial film" aria-describedby="film-description"></video>
     <p id="film-description" hidden>Two figures recede along a snowy ridge. The view shifts to green streets, a lake and a distant skyline, then a stadium and the city at dusk.</p>
   </dialog>
 </body>

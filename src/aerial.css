@@ -7,15 +7,34 @@
   align-items: end;
   isolation: isolate;
 }
-.aerial-stage video, .aerial-stage::after {
+.aerial-shots, .aerial-stage::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+.aerial-shots video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  z-index: -1;
-  pointer-events: none;
+  opacity: 0;
 }
+.aerial-shots video:first-child { opacity: 1; }
+.aerial-actions { display: flex; align-items: center; gap: 12px; }
+.aerial-toggle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid #ffffff70;
+  background: #0003;
+}
+.aerial-toggle:hover { background: #0006; }
+.aerial-toggle svg { width: 18px; height: 18px; }
+.aerial-toggle.paused .pause-icon, .aerial-toggle:not(.paused) .play-icon { display: none; }
 .aerial-stage::after {
   content: "";
   background: linear-gradient(transparent 39%, #04081030 56%, #040810cd);
@@ -61,7 +80,6 @@
 @media (max-width: 640px) and (orientation: portrait) {
   .aerial-copy { grid-template-columns: 1fr; gap: 22px; }
   .aerial-copy h2 { font-size: 13vw; }
-  .aerial-copy .pill { justify-self: start; }
 }
 @media (max-height: 500px) {
   .aerial-copy h2 { font-size: 36px; }
@@ -70,5 +88,5 @@
 @media (prefers-reduced-motion: reduce) {
   .aerial { height: auto; }
   .aerial-stage { position: relative; height: 74svh; }
-  .aerial-progress { display: none; }
+  .aerial-toggle, .aerial-progress { display: none; }
 }

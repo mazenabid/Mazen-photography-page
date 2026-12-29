@@ -58,6 +58,7 @@ if (!script.includes('portfolioPhotos')) {
 
 html = html
   .replace(scriptTag, '')
+  .replace('data-src="/films/from-above.mp4"', 'data-src="/films/scroll.mp4"')
   .replace(/<link\b[^>]*rel="preload"[^>]*>/g, '')
   .replace(/<link\b[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/g,
     (_, path) => inlineStylesheet(path))

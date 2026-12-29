@@ -23,7 +23,7 @@ The opening reel unfolds into Landscapes and City life. Scroll on to see the min
 
 In **Formula 1**, diagonal strips part to reveal the car from *At the Apex*. The grandstand and wheel fill the number 55 behind it. As the car leaves the frame, the strips come together in *Trackside*. Scroll up to reverse the sequence. Select the scene to open the original photograph or choose any of the five photographs in the strip.
 
-**From Above** combines seven five-second clips into a silent 28.6-second aerial film. Scroll through the pinned section at `#from-above` or choose **Play film** for the full frame with native controls. The online player loads the 1080p MP4 on demand. The offline copy reuses the 720p scroll video. Reduced motion keeps a still poster and the play button.
+**From Above** combines seven five-second clips into a silent 28.6-second aerial film. At `#from-above`, each shot plays on its own in a muted forward-and-reverse loop. Scrolling across one of seven chapters triggers an 850ms dissolve. The circular control pauses or resumes the background. Choose **Play film** for the original linear edit with native controls. The online player loads the 1080p MP4 on demand. The offline copy embeds the individual loops and a 720p version of the film. Reduced motion keeps a still poster and the play button.
 
 Under **About**, select any of the three VSCO features or *Framing Regina* to open the photograph in the viewer. The VSCO icon opens the platform. The Finding Calista medal links to the archived contest page and **Second place** opens [Mazen’s original post](https://www.instagram.com/p/B9N9UbOAKYG/?img_index=1).
 
