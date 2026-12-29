@@ -6,11 +6,17 @@ export function createAerial() {
   const shots = [...stage.querySelectorAll('video')]
   const progress = stage.querySelector('.aerial-progress')
   const toggle = stage.querySelector('.aerial-toggle')
-  const cinema = document.querySelector('.cinema')
-  const player = cinema.querySelector('video')
+  const count = stage.querySelector('.aerial-count')
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   let start, travel, visible = false, paused = false
-  let wanted = 0, current = 0, incoming = null
+  let wanted = 0, current = 0, blend = null
+  section.style.setProperty('--shots', shots.length)
+
+  function setCount(index) {
+    const number = n => String(n).padStart(2, '0')
+    count.textContent = number(index + 1) + ' / ' + number(shots.length)
+  }
+  setCount(current)
 
   function load(index) {
     const shot = shots[index]
@@ -36,25 +42,28 @@ export function createAerial() {
 
   function show(index) {
     const shot = shots[index]
-    incoming = index
+    setCount(index)
     // Keep the outgoing frame opaque until the incoming picture covers it.
     shot.style.zIndex = 1
-    shot.style.opacity = 1
     const fade = shot.animate([{ opacity: 0 }, { opacity: 1 }], {
-      duration: 850, easing: 'cubic-bezier(.37,0,.23,1)',
+      duration: 1600, easing: 'ease-in-out', fill: 'both',
     })
+    blend = { index, fade, reversing: false }
     fade.onfinish = () => {
-      shots[current].style.opacity = 0
-      shots[current].pause()
+      const outgoing = blend.reversing ? shot : shots[current]
+      outgoing.style.opacity = 0
+      outgoing.pause()
+      if (!blend.reversing) current = index
+      shots[current].style.opacity = 1
       shot.style.zIndex = ''
-      current = index
-      incoming = null
+      fade.cancel()
+      blend = null
       update()
     }
   }
 
   function update() {
-    if (!visible || document.hidden || reduced.matches || cinema.open) {
+    if (!visible || document.hidden || reduced.matches) {
       shots.forEach(shot => shot.pause())
       return
     }
@@ -63,11 +72,19 @@ export function createAerial() {
       shots.forEach(shot => shot.pause())
     } else {
       play(shots[current])
-      if (incoming !== null) play(shots[incoming])
+      if (blend) play(shots[blend.index])
     }
-    // A fast flick can cross several chapters. Dissolve straight to the latest
-    // request once the previous blend is complete and a frame is available.
-    if (incoming !== null) return
+    // Retrace the same dissolve if the visitor scrolls back across the boundary.
+    // Longer jumps skip intermediate clips as soon as this blend settles.
+    if (blend) {
+      const reversing = wanted === current
+      if (reversing !== blend.reversing) {
+        blend.reversing = reversing
+        blend.fade.reverse()
+        setCount(reversing ? current : blend.index)
+      }
+      return
+    }
     if (wanted !== current) {
       const next = shots[wanted]
       if (next.readyState < 2) return
@@ -80,6 +97,10 @@ export function createAerial() {
   }
 
   shots.forEach(shot => shot.addEventListener('loadeddata', update))
+  // Give the first HD frame a head start when approaching from either side.
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting && !reduced.matches) load(wanted)
+  }, { rootMargin: '600px 0px' }).observe(stage)
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting
     update()
@@ -87,20 +108,6 @@ export function createAerial() {
   document.addEventListener('visibilitychange', update)
   reduced.addEventListener('change', update)
   toggle.onclick = () => setPaused(!paused)
-
-  stage.querySelector('.pill').onclick = () => {
-    cinema.showModal()
-    update()
-    if (!player.src) player.src = player.dataset.src
-    player.currentTime = 0
-    player.play().catch(() => { /* Native controls remain available. */ })
-  }
-  cinema.querySelector('button').onclick = () => cinema.close()
-  cinema.onclick = event => { if (event.target === cinema) cinema.close() }
-  cinema.onclose = () => {
-    player.pause()
-    update()
-  }
 
   return {
     measure() {

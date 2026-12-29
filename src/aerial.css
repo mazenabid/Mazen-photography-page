@@ -1,4 +1,4 @@
-.aerial { height: 410svh; background: #111; color: white; }
+.aerial { height: calc(100svh + var(--shots, 7) * 80svh); background: #111; color: white; }
 .aerial-stage {
   position: sticky;
   top: 0;
@@ -24,7 +24,6 @@
   opacity: 0;
 }
 .aerial-shots video:first-child { opacity: 1; }
-.aerial-actions { display: flex; align-items: center; gap: 12px; }
 .aerial-toggle {
   width: 48px;
   height: 48px;
@@ -46,11 +45,23 @@
   align-items: center;
   padding-bottom: max(7svh, 28px);
 }
-.aerial-copy p { font-weight: 550; font-size: 15px; margin-bottom: 8px; }
-.aerial-copy p span { margin-inline: 5px; }
-.aerial-copy .pill { background: #fff; color: #151515; min-height: 48px; gap: 10px; }
-.aerial-copy .pill svg { margin: 0; width: 16px; }
-.aerial-copy .pill:hover { background: #ededed; }
+.aerial-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 550;
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+.aerial-label svg { width: 24px; height: 18px; }
+.aerial-count {
+  border-left: 1px solid #ffffff70;
+  padding-left: 12px;
+  margin-left: 3px;
+  font-size: 13px;
+  letter-spacing: .04em;
+  font-variant-numeric: tabular-nums;
+}
 .aerial-progress {
   grid-column: 1 / -1;
   height: 2px;
@@ -64,22 +75,11 @@
   transform-origin: left;
   transform: scaleX(var(--played, 0));
 }
-.cinema {
-  margin: auto;
-  background: transparent;
-  color: white;
-  border: 0;
-  padding: 0;
-  width: min(96vw, (100dvh - 114px) * 16 / 9);
-  max-width: none;
-  overflow: visible;
-}
-.cinema::backdrop { background: #030305f5; }
-.cinema video { display: block; width: 100%; aspect-ratio: 16/9; background: black; }
-.cinema .round { position: absolute; bottom: calc(100% + 8px); right: 0; background: #ffffff25; }
 @media (max-width: 640px) and (orientation: portrait) {
-  .aerial-copy { grid-template-columns: 1fr; gap: 22px; }
-  .aerial-copy h2 { font-size: 13vw; }
+  .aerial-copy { gap: 22px 12px; }
+  .aerial-copy h2 { font-size: 11vw; }
+  .aerial-label { font-size: 13px; gap: 7px; }
+  .aerial-count { font-size: 12px; padding-left: 9px; }
 }
 @media (max-height: 500px) {
   .aerial-copy h2 { font-size: 36px; }
@@ -88,5 +88,5 @@
 @media (prefers-reduced-motion: reduce) {
   .aerial { height: auto; }
   .aerial-stage { position: relative; height: 74svh; }
-  .aerial-toggle, .aerial-progress { display: none; }
+  .aerial-toggle, .aerial-progress, .aerial-count { display: none; }
 }

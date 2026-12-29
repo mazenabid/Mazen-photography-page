@@ -161,7 +161,7 @@
       </div>
     </section>
 
-    <section class="aerial" id="from-above" aria-labelledby="aerial-title">
+    <section class="aerial" id="from-above" aria-labelledby="aerial-title" aria-describedby="aerial-description">
       <div class="aerial-stage">
         <div class="aerial-shots" aria-hidden="true">
           <video muted loop playsinline preload="none" poster="/films/from-above.webp" data-src="/films/shots/shore.mp4"></video>
@@ -174,21 +174,25 @@
         </div>
         <div class="aerial-copy wrap">
           <div>
-            <p>Aerial film <span>·</span> 00:29</p>
-            <h2 id="aerial-title">From Above</h2>
-          </div>
-          <div class="aerial-actions">
-            <button class="aerial-toggle" aria-label="Pause background video">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path class="pause-icon" d="M8 5v14M16 5v14" stroke-width="4" stroke-linecap="butt"/>
-                <path class="play-icon" d="M6 4L20 12 6 20Z" fill="currentColor"/>
+            <p class="aerial-label">
+              <svg viewBox="0 0 32 24" aria-hidden="true">
+                <circle cx="6" cy="5.5" r="4.5"/><circle cx="26" cy="5.5" r="4.5"/>
+                <circle cx="6" cy="18.5" r="4.5"/><circle cx="26" cy="18.5" r="4.5"/>
+                <path d="M6 5.5 13 10m6 4 7 4.5m0-13L19 10m-6 4-7 4.5"/>
+                <rect x="13" y="8" width="6" height="8" rx="2"/>
               </svg>
-            </button>
-            <button class="pill" aria-haspopup="dialog">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4L20 12 6 20Z" fill="currentColor"/></svg>
-              Play film
-            </button>
+              Drone footage
+              <span class="aerial-count" aria-hidden="true"></span>
+            </p>
+            <h2 id="aerial-title">From Above</h2>
+            <p id="aerial-description" hidden>Seven drone views over Regina, from the lakeshore and tree-lined streets to the stadium, the skyline at dusk and two figures on a snowy ridge.</p>
           </div>
+          <button class="aerial-toggle" aria-label="Pause background video">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="pause-icon" d="M8 5v14M16 5v14" stroke-width="4" stroke-linecap="butt"/>
+              <path class="play-icon" d="M6 4L20 12 6 20Z" fill="currentColor"/>
+            </svg>
+          </button>
           <div class="aerial-progress" aria-hidden="true"></div>
         </div>
       </div>
@@ -269,11 +273,6 @@
       <div class="filters" role="group" aria-label="Filter photographs"></div>
       <div class="thumbnails"></div>
     </div>
-  </dialog>
-  <dialog class="cinema" aria-label="From Above">
-    <button class="round" aria-label="Close film" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
-    <video data-src="/films/from-above.mp4" controls playsinline muted aria-label="From Above, a silent aerial film" aria-describedby="film-description"></video>
-    <p id="film-description" hidden>Two figures recede along a snowy ridge. The view shifts to green streets, a lake and a distant skyline, then a stadium and the city at dusk.</p>
   </dialog>
 </body>
 </html>
